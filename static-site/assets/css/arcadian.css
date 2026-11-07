@@ -164,8 +164,7 @@ label.lbl{display:block;font-size:12.5px;font-weight:600;color:#4a4436;margin:0 
 /* ============================================================
    HERO
    ============================================================ */
-/* partners strip is hidden, so the hero carries its own bottom spacing now */
-.hero{padding:88px 24px 84px}
+.hero{padding:88px 24px 48px}
 .hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
 .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;color:#fff;margin:18px 0 18px;letter-spacing:-.025em}
 .hero h1 .copper{background:linear-gradient(120deg,#f0a45f,var(--copper-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -246,15 +245,42 @@ label.lbl{display:block;font-size:12.5px;font-weight:600;color:#4a4436;margin:0 
   background:linear-gradient(transparent,rgba(8,12,26,.85))}
 
 /* partners strip */
-.partners{padding:0 24px}
-.partners-in{max-width:1180px;margin:0 auto;padding:34px 0 40px;border-top:1px solid rgba(255,255,255,.07);
-  display:flex;align-items:center;gap:38px;flex-wrap:wrap}
-.partners-in small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6c7386}
-.partner-link{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;
-  font-size:15px;color:#8b93a8;letter-spacing:.04em;transition:color .14s}
-.partner-link:hover{color:#c8cede}
-.partner-link img{height:22px;width:auto;filter:grayscale(1) brightness(1.6);opacity:.75;transition:filter .14s,opacity .14s}
-.partner-link:hover img{filter:grayscale(0) brightness(1);opacity:1}
+.partners{--partners-gap:12px;padding:0 24px 40px;scroll-margin-top:82px}
+.partners-in{max-width:1180px;margin:0 auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.partners-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.partners-head h2{font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#cbd1df}
+.partners-toggle{display:none;align-items:center;min-height:32px;padding:0 10px;border:1px solid rgba(255,255,255,.24);
+  border-radius:8px;background:transparent;color:#eef1f8;font:600 12px var(--body);cursor:pointer}
+.partners-toggle:hover,.partners-toggle[aria-pressed="true"]{background:rgba(255,255,255,.12);border-color:#cbd1df}
+.partners-viewport{overflow:hidden;overflow:clip}
+.partners-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr));
+  gap:var(--partners-gap);padding:4px}
+.partners-list[aria-hidden="true"]{display:none}
+.partner-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  min-height:88px;height:100%;padding:8px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--card);color:var(--text);font:600 12px var(--body);text-align:center}
+.partner-link:hover{background:var(--copper-soft);border-color:var(--copper-bright)}
+.partner-link img{width:136px;height:40px;object-fit:contain}
+
+@keyframes partners-slide{
+  from{transform:translateX(calc(-1 * var(--partners-loop-width)))}
+  to{transform:translateX(0)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .partners-enhanced .partners-toggle{display:inline-flex}
+  .partners-enhanced:not(.partners-paused) .partners-viewport:not(:has(:focus-visible)) .partners-track{
+    /* Each copy fills at least the viewport, with a matching gap at the seam. */
+    --partners-loop-width:max(100%,740px);
+    display:grid;grid-auto-flow:column;grid-auto-columns:var(--partners-loop-width);
+    animation:partners-slide 34s linear infinite
+  }
+  .partners-enhanced:not(.partners-paused) .partners-viewport:not(:has(:focus-visible)) .partners-list{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:0 var(--partners-gap)
+  }
+}
+@media (hover:hover){
+  .partners-viewport:hover .partners-track{animation-play-state:paused}
+}
 
 /* ============================================================
    SECTIONS
