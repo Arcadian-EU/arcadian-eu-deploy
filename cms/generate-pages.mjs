@@ -23,6 +23,19 @@ const locales = {
   nl: {prefix: 'nl/', work: 'Onze werken', electrical: 'Elektrisch ontwerp & installatie', rates: 'Samenwerken met Arcadian', intro: 'Elektrisch ontwerp, installaties en gevelrenovatie. Geselecteerde tekeningen, afgewerkte gevels en uitvoeringsdetails.', electricalIntro: 'Eendraadschema’s, verlichtings- en elektriciteitsplannen, verdeelborden en kabelinfrastructuur. Geselecteerde ontwerpen en installatiewerken.', ratesIntro: 'Samenwerkingsvoorwaarden voor werknemers, zelfstandige specialisten en ploegen. Elke gepubliceerde positie vermeldt de betalingsbasis en de verwachtingen.', all: 'Alle werken', finishing: 'Afwerking & renovatie', facades: 'Gevels', electricalFilter: 'Elektriciteit', loading: 'Laden…', more: 'Meer tonen', cta: 'Bespreek uw project of samenwerking met ons team.', contact: 'Contact met Arcadian', close: 'Sluiten', prev: 'Vorige foto', next: 'Volgende foto', homeIntro: 'Werken en samenwerking.', homeDescription: 'Bekijk uitgevoerde werken of bespreek samenwerking met onze ploegen.', renovationDescription: 'Afwerking, renovatie en gevelwerken, met foto’s en de uitgevoerde werkzaamheden.', electricalDescription: 'Een afzonderlijk portfolio voor elektrisch ontwerp en installatie.', ratesDescription: 'Samenwerkingsvoorwaarden voor werknemers, zelfstandige specialisten en ploegen.', open: 'Bekijk →'},
 };
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const portfolioCopy = {
+  en: {systems: 'Engineering systems', systemsIntro: 'Electrical design and on-site installation, from cable routes to distribution boards.', facadeIntro: 'Installation, cladding, insulation and finishing work on building envelopes.'},
+  nl: {systems: 'Gebouwtechnieken', systemsIntro: 'Elektrotechnisch ontwerp en installatiewerken op de werf, van kabeltrajecten tot verdeelborden.', facadeIntro: 'Montage, bekleding, isolatie en afwerking van de gebouwschil.'},
+  de: {systems: 'Gebäudetechnik', systemsIntro: 'Elektroplanung und Montage vor Ort, von Kabeltrassen bis zu Verteilungen.', facadeIntro: 'Montage, Bekleidung, Dämmung und Oberflächenarbeiten an der Gebäudehülle.'},
+  pl: {systems: 'Instalacje budynkowe', systemsIntro: 'Projektowanie instalacji elektrycznych i montaż na budowie, od tras kablowych po rozdzielnice.', facadeIntro: 'Montaż, okładziny, izolacja i wykończenie zewnętrznych części budynku.'},
+};
+const featuredTitles = {
+  en: 'Selected projects with our partners',
+  nl: 'Geselecteerde projecten met onze partners',
+  de: 'Ausgewählte Projekte mit unseren Partnern',
+  pl: 'Wybrane realizacje z naszymi partnerami',
+};
+const photoDialog = copy => `<dialog class="photo-dialog" data-photo-dialog aria-label="${copy.work}"><div class="photo-bar"><span data-photo-position></span><div class="photo-controls"><button type="button" data-photo-previous aria-label="${copy.prev}">←</button><button type="button" data-photo-next aria-label="${copy.next}">→</button><button type="button" data-photo-close>${copy.close}</button></div></div><img src="/assets/img/icon.svg" alt=""><p class="photo-caption" data-photo-caption></p></dialog>`;
 locales.de = {prefix: 'de/', work: 'Unsere Arbeiten', electrical: 'Elektroplanung und Installation', rates: 'Mit Arcadian arbeiten', intro: 'Elektroplanung, Installation und Fassadensanierung. Ausgewählte Zeichnungen, fertiggestellte Oberflächen und Ausführungsdetails.', electricalIntro: 'Einpolige Schaltpläne, Licht- und Stromversorgungspläne, Verteiler und Kabelinfrastruktur. Ausgewählte Planungs- und Installationsarbeiten.', ratesIntro: 'Bedingungen der Zusammenarbeit für Mitarbeitende, Selbstständige und Teams. Jede veröffentlichte Position nennt die Abrechnungsgrundlage und Anforderungen.', all: 'Alle Arbeiten', finishing: 'Ausbau und Sanierung', facades: 'Fassaden', electricalFilter: 'Elektrotechnik', loading: 'Wird geladen…', more: 'Mehr anzeigen', cta: 'Besprechen Sie Ihr Projekt oder eine Zusammenarbeit mit unserem Team.', contact: 'Arcadian kontaktieren', close: 'Schließen', prev: 'Vorheriges Foto', next: 'Nächstes Foto', homeIntro: 'Baustellenarbeit, dokumentiert.', homeDescription: 'Sehen Sie unsere Arbeiten an oder sprechen Sie mit uns über eine Zusammenarbeit.', renovationDescription: 'Ausbau-, Sanierungs- und Fassadenprojekte mit Fotos und Leistungsumfang.', electricalDescription: 'Ein eigenes Portfolio für Elektroplanung und Installation.', ratesDescription: 'Bedingungen der Zusammenarbeit für Mitarbeitende, Selbstständige und Teams.', open: 'Ansehen →'};
 const documentCopy = {
   en: {ratesIntro: 'Current rate sheets and cooperation terms, organised by trade. View or download the published PDF documents. The payment basis and working arrangements are stated in each document.', electricalTrade: 'Electricians', facadeTrade: 'Facades & roofing', finishingTrade: 'Finishing specialists', crews: 'Subcontractor crews', tradeIntro: 'Published PDF rate sheets and cooperation terms for this trade. View the document or download a copy.', crewsIntro: 'Cooperation with independent contractors and companies. Scope, rates, transport, tools and payment terms are agreed individually for each project before work starts.', viewRates: 'View rate sheets →'},
@@ -49,7 +62,7 @@ const contractorCopy = {
 };
 const contractorTerms = copy => `<article class="contractor-terms" aria-labelledby="contractor-terms-title"><span class="eyebrow">B2B</span><h2 id="contractor-terms-title">${copy.termsTitle}</h2><p>${copy.termsIntro}</p><div class="contractor-facts">${copy.termsFacts.map(([title, description]) => `<section><h3>${title}</h3><p>${description}</p></section>`).join('')}</div><a class="btn btn-copper" href="/${copy.prefix}#contact">${copy.contact}</a></article>`;
 for (const [locale, copy] of Object.entries(locales)) {
-  Object.assign(copy, documentCopy[locale], cooperationCopy[locale], contractorCopy[locale]);
+  Object.assign(copy, documentCopy[locale], cooperationCopy[locale], contractorCopy[locale], portfolioCopy[locale]);
   const sourceUrl = new URL(`${copy.prefix}index.html`, site);
   let source = await readFile(sourceUrl, 'utf8');
   if (!source.includes('<!-- site-contacts:start -->') || !source.includes('<!-- site-contacts:end -->')) throw new Error(`Missing public contact section: ${copy.prefix}index.html`);
@@ -69,16 +82,49 @@ for (const [locale, copy] of Object.entries(locales)) {
     const section = `  <section class="lt" id="work-and-cooperation">\n    <div class="content-wrap">\n      <div class="sect-head"><span class="eyebrow">ARCADIAN</span><h2>${copy.homeIntro}</h2><p>${copy.homeDescription}</p></div>\n      <div class="services-entry">\n        <a href="/${copy.prefix}gallery/"><span class="eyebrow">${copy.finishing} · ${copy.facades}</span><h3>${copy.work}</h3><p>${copy.renovationDescription}</p><span class="entry-link">${copy.open}</span></a>\n        <a href="/${copy.prefix}electrical/"><span class="eyebrow">${copy.electricalFilter}</span><h3>${copy.electrical}</h3><p>${copy.electricalDescription}</p><span class="entry-link">${copy.open}</span></a>\n        <a href="/${copy.prefix}rates/"><span class="eyebrow">ARCADIAN</span><h3>${copy.rates}</h3><p>${copy.ratesDescription}</p><span class="entry-link">${copy.open}</span></a>\n      </div>\n    </div>\n  </section>\n\n`;
     source = source.replace('  <section class="lt blueprint products"', section + '  <section class="lt blueprint products"');
   }
+  const systemsEntry = `<a href="/${copy.prefix}systems/"><span class="eyebrow">${copy.electricalFilter}</span><h3>${copy.systems}</h3><p>${copy.systemsIntro}</p><span class="entry-link">${copy.open}</span></a>`;
+  const oldSystemsEntry = new RegExp(`<a href="/${copy.prefix}(?:electrical|systems)/">\\s*<span class="eyebrow">[\\s\\S]*?</a>`);
+  source = source.replace(oldSystemsEntry, systemsEntry);
+  const featuredSection = `  <!-- featured-projects:start -->
+  <section class="lt featured-projects" id="featured-projects" aria-labelledby="featured-projects-title" data-content-page="gallery" data-content-featured hidden>
+    <div class="content-wrap">
+      <header class="featured-projects-head"><h2 id="featured-projects-title">${featuredTitles[locale]}</h2><a class="btn btn-outline btn-sm" href="/${copy.prefix}gallery/">${copy.work} →</a></header>
+      <p class="content-status" data-content-status role="status" hidden></p>
+      <div class="content-grid featured-grid" data-content-list></div>
+    </div>
+    ${photoDialog(copy)}
+  </section>
+  <!-- featured-projects:end -->`;
+  const featuredScripts = `  <!-- featured-project-scripts:start -->
+  <script src="/assets/js/content-config.js"></script>
+  <script src="/assets/js/content.js?v=portfolio-20261108" defer></script>
+  <!-- featured-project-scripts:end -->`;
+  source = source.includes('<!-- featured-projects:start -->')
+    ? source.replace(/  <!-- featured-projects:start -->[\s\S]*?<!-- featured-projects:end -->/, featuredSection)
+    : source.replace('  <section class="lt blueprint products"', `${featuredSection}\n\n  <section class="lt blueprint products"`);
+  source = source.includes('<!-- featured-project-scripts:start -->')
+    ? source.replace(/  <!-- featured-project-scripts:start -->[\s\S]*?<!-- featured-project-scripts:end -->/, featuredScripts)
+    : source.replace('</body>', `${featuredScripts}\n</body>`);
   await writeFile(sourceUrl, cleanHtml(source));
+  const galleries = {
+    gallery: {title: copy.work, intro: copy.intro},
+    systems: {title: copy.systems, intro: copy.systemsIntro, sector: 'electrical'},
+    facades: {title: copy.facadeTrade, intro: copy.facadeIntro, sector: 'facades'},
+    electrical: {title: copy.electrical, intro: copy.electricalIntro, sector: 'electrical'},
+  };
+  const portfolioRoutes = ['systems', 'facades'];
   const trades = [['facades', copy.facadeTrade, 'rates/facades'], ['subcontractors', copy.crews, 'subcontractors']];
-  for (const section of ['gallery', 'electrical', 'rates', ...trades.map(([, , path]) => path)]) {
+  for (const section of [...Object.keys(galleries), 'rates', ...trades.map(([, , path]) => path)]) {
+    const gallery = galleries[section];
     const trade = trades.find(([, , path]) => path === section);
     const isDocument = section === 'rates' || Boolean(trade);
     const isContractor = trade?.[0] === 'subcontractors';
-    const title = trade ? trade[1] : section === 'rates' ? (locale === 'en' ? 'Rates & cooperation' : copy.rates) : section === 'electrical' ? copy.electrical : copy.work;
-    const intro = trade ? (trade[0] === 'subcontractors' ? copy.crewsIntro : copy.tradeIntro) : section === 'rates' ? copy.ratesIntro : section === 'electrical' ? copy.electricalIntro : copy.intro;
+    const title = gallery?.title || trade?.[1] || (locale === 'en' ? 'Rates & cooperation' : copy.rates);
+    const intro = gallery?.intro || (trade ? (isContractor ? copy.crewsIntro : copy.tradeIntro) : copy.ratesIntro);
+    const sector = gallery?.sector || trade?.[0];
     let head = source.slice(0, source.indexOf('  <main class="main">'));
-    if (isDocument) head = head.replace('<nav class="nav on-dark" id="site-nav">', '<nav class="nav on-dark" id="site-nav" aria-label="ARCADIAN">');
+    head = head.replace(/^  <meta name="google-site-verification"[^>]*>\n/m, '');
+    head = head.replace('<nav class="nav on-dark" id="site-nav">', '<nav class="nav on-dark" id="site-nav" aria-label="ARCADIAN">');
     head = head.replace(/<title>[^<]+<\/title>/, `<title>${title} — ARCADIAN</title>`);
     head = head.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]+("[^>]*>)/g, `$1${escape(intro)}$2`);
     head = head.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]+("[^>]*>)/g, `$1${escape(title)} — ARCADIAN$2`);
@@ -88,10 +134,21 @@ for (const [locale, copy] of Object.entries(locales)) {
     head = head.replace(/<div class="lang">[\s\S]*?<\/div>/, languageMenu(`${section}/`, locale));
     const footer = source.slice(source.indexOf('  <footer'), source.indexOf('</footer>') + '</footer>'.length);
     const documentNav = isDocument ? `<nav class="document-sections" id="trade-rates" aria-label="${copy.rates}">${trades.map(([sector, label, path]) => `<a href="/${copy.prefix}${path}/"${trade?.[0] === sector ? ' aria-current="page"' : ''}><span class="eyebrow">${sector === 'subcontractors' ? 'B2B' : 'PDF'}</span><h2>${label}</h2><span class="entry-link">${sector === 'subcontractors' ? copy.crewAction + ' →' : copy.viewRates}</span></a>`).join('')}</nav>` : '';
-    const filters = isDocument || section === 'electrical' ? '' : `<div class="content-filters" role="group" aria-label="${copy.work}">${[['', copy.all], ['finishing', copy.finishing], ['facades', copy.facades], ['electrical', copy.electricalFilter]].map(([value, text]) => `<button type="button" data-sector="${value}" aria-pressed="${value === ''}">${text}</button>`).join('')}</div>`;
-    const dialog = isDocument ? '' : `<dialog class="photo-dialog" data-photo-dialog aria-label="${copy.work}"><div class="photo-bar"><span data-photo-position></span><div class="photo-controls"><button type="button" data-photo-previous aria-label="${copy.prev}">←</button><button type="button" data-photo-next aria-label="${copy.next}">→</button><button type="button" data-photo-close>${copy.close}</button></div></div><img src="/assets/img/icon.svg" alt=""><p class="photo-caption" data-photo-caption></p></dialog>`;
+    const filters = section === 'gallery' ? `<div class="content-filters" role="group" aria-label="${copy.work}">${[['', copy.all], ['finishing', copy.finishing], ['facades', copy.facades], ['electrical', copy.electricalFilter]].map(([value, text]) => `<button type="button" data-sector="${value}" aria-pressed="${value === ''}">${text}</button>`).join('')}</div>` : '';
+    let portfolioNav = '';
+    if (section === 'gallery') {
+      portfolioNav = `<nav class="document-sections" aria-label="${copy.work}">${portfolioRoutes.map(route => {
+        const destination = galleries[route];
+        return `<a href="/${copy.prefix}${route}/"><h2>${destination.title}</h2><p>${destination.intro}</p><span class="entry-link">${copy.open}</span></a>`;
+      }).join('')}</nav>`;
+    } else if (gallery) {
+      const links = ['gallery', ...portfolioRoutes].filter(route => route !== section);
+      portfolioNav = `<nav class="content-filters" aria-label="${copy.work}">${links.map(route => `<a class="btn btn-ghost btn-sm" href="/${copy.prefix}${route}/">${galleries[route].title}</a>`).join('')}</nav>`;
+    }
+    const discipline = section === 'systems' ? `<h2 class="project-section-title">${copy.electrical}</h2>` : '';
+    const dialog = isDocument ? '' : photoDialog(copy);
     const hero = `<header class="content-head${isDocument ? ' cooperation-head' : ' portfolio-head'}"><div class="content-wrap"><span class="eyebrow on-dark">ARCADIAN</span><h1>${title}</h1>${isDocument ? cooperationOffers(copy, section) : '<p>' + intro + '</p>'}</div>${isDocument ? contactStrip(locale) : ''}</header>`;
-    const html = `${head}  <main class="main" data-content-page="${isContractor ? 'cooperation' : isDocument ? 'documents' : 'gallery'}"${trade ? ` data-content-sector="${trade[0]}"` : section === 'electrical' ? ' data-content-sector="electrical"' : ''}>\n    ${hero}\n    <section class="content-body" aria-label="${title}"><div class="content-wrap">${documentNav}${isDocument && !isContractor ? earningsOverview(locale) : ''}${filters}<p class="content-status" data-content-status role="status"${isContractor ? ' hidden' : ''}>${copy.loading}</p><div class="content-grid${isContractor ? ' document-grid' : ''}"${isDocument ? ' id="rate-documents"' : ''} data-content-list>${isContractor ? contractorTerms(copy) : ''}</div><button type="button" class="btn btn-outline content-more" data-content-more hidden>${copy.more}</button><div class="content-cta"><p>${copy.cta}</p><a class="btn btn-copper" href="/${copy.prefix}#contact">${copy.contact}</a></div><noscript><p>${copy.cta} <a href="/${copy.prefix}#contact">${copy.contact}</a></p></noscript></div></section>\n    ${dialog}\n  </main>\n${footer}\n  <script src="/assets/js/arcadian.js"></script>\n  <script src="/assets/js/content-config.js"></script>\n  <script src="/assets/js/pdf-preview.js?v=projects-rates-20261015b"></script>\n  <script src="/assets/js/content.js?v=projects-rates-20261015b"></script>\n  <script src="/assets/js/cookie-preferences.js"></script>\n</body>\n</html>\n`;
+    const html = `${head}  <main class="main" data-content-page="${isContractor ? 'cooperation' : isDocument ? 'documents' : 'gallery'}"${sector ? ` data-content-sector="${sector}"` : ''}>\n    ${hero}\n    <section class="content-body" aria-label="${title}"><div class="content-wrap">${documentNav}${isDocument && !isContractor ? earningsOverview(locale) : ''}${portfolioNav}${filters}${discipline}<p class="content-status" data-content-status role="status"${isContractor ? ' hidden' : ''}>${copy.loading}</p><div class="content-grid${isContractor ? ' document-grid' : ''}"${isDocument ? ' id="rate-documents"' : ''} data-content-list>${isContractor ? contractorTerms(copy) : ''}</div><button type="button" class="btn btn-outline content-more" data-content-more hidden>${copy.more}</button><div class="content-cta"><p>${copy.cta}</p><a class="btn btn-copper" href="/${copy.prefix}#contact">${copy.contact}</a></div><noscript><p>${copy.cta} <a href="/${copy.prefix}#contact">${copy.contact}</a></p></noscript></div></section>\n    ${dialog}\n  </main>\n${footer}\n  <script src="/assets/js/arcadian.js"></script>\n  <script src="/assets/js/content-config.js"></script>\n  <script src="/assets/js/pdf-preview.js?v=projects-rates-20261015b"></script>\n  <script src="/assets/js/content.js?v=projects-rates-20261015b"></script>\n  <script src="/assets/js/cookie-preferences.js"></script>\n</body>\n</html>\n`;
     const destination = new URL(`${copy.prefix}${section}/`, site);
     await mkdir(destination, {recursive: true});
     const linkedHtml = locale === 'nl' && section === 'gallery'

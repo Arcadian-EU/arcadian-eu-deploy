@@ -37,10 +37,16 @@ export async function refreshSiteLanguages(root) {
       html = html.replace(/Sp\.\s*z\.?\s*o\.o\.?/g, 'Sp.z.o.o.');
       html = html.replace(/<div class="lang">[\s\S]*?<\/div>/g, languageMenu(route, language.code, available));
       html = html.replace(/\/assets\/js\/(content|pdf-preview|contact-form)\.js(?:\?v=[^"'\s>]*)?/g, '/assets/js/$1.js?v=languages-20261015');
-      html = html.replace(/\/assets\/css\/(arcadian|content)\.css(?:\?v=[^"'\s>]*)?/g, '/assets/css/$1.css?v=languages-20261015');
+      html = html.replace(/\/assets\/css\/(arcadian|content)\.css(?:\?v=[^"'\s>]*)?/g, (asset, name) => {
+        if (route === '' && name === 'arcadian' && asset.includes('?v=')) return asset;
+        return `/assets/css/${name}.css?v=languages-20261015`;
+      });
       if (/data-content-page="(?:gallery|documents|cooperation)"/.test(html)) {
         html = html.replace(/\/assets\/js\/(content|pdf-preview)\.js\?v=[^"'\s>]*/g, '/assets/js/$1.js?v=projects-rates-20261015b');
         html = html.replace(/\/assets\/css\/content\.css\?v=[^"'\s>]*/g, '/assets/css/content.css?v=projects-rates-20261015b');
+      }
+      if (html.includes('data-content-page="gallery"')) {
+        html = html.replace(/\/assets\/(js\/content\.js|css\/content\.css)\?v=[^"'\s>]*/g, '/assets/$1?v=portfolio-20261108');
       }
       html = html.replace(/\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, '');
       const defaultLanguage = available.find(item => item.code === 'en') || available[0];
