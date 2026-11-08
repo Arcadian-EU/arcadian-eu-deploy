@@ -23,6 +23,7 @@
   const list = root.querySelector('[data-content-list]');
   const more = root.querySelector('[data-content-more]');
   const type = root.dataset.contentPage;
+  const featured = root.hasAttribute('data-content-featured');
   if (type === 'cooperation') return;
   const moduleURL = filename => {
     const url = new URL(filename, scriptURL);
@@ -30,6 +31,7 @@
     return url;
   };
   const caseStudies = type === 'gallery' ? (await import(moduleURL('project-cases.js'))).caseStudies : {};
+  const featuredIds = featured ? new Set(Object.keys(caseStudies).filter(id => caseStudies[id].partner)) : null;
   const workerRateSheet = type === 'documents' ? (await import(moduleURL('worker-rate-sheet.js'))).workerRateSheet : null;
   const isDocument = type === 'documents';
   const isRate = type === 'rates' || isDocument;
@@ -132,13 +134,13 @@
   const count = (amount, words) => `${amount} ${words[plural.select(amount)] || words.other}`;
   const text = (row, field) => {
     const copy = caseStudies[row.id]?.copy;
-    const fallback = copy?.en[field] === row[field] ? copy[locale]?.[field] : undefined;
+    const fallback = copy?.en?.[field] === row[field] ? copy?.[locale]?.[field] : undefined;
     return String((locale !== 'en' && row[`${field}_${locale}`]) || fallback || translatePortfolio(row[field]) || '');
   };
   const photoCaption = (project, photo) => {
     const study = caseStudies[project.id];
-    const copy = study?.captions[photo.id];
-    const caption = (copy?.en === photo.description && copy[locale]) || text(photo, 'description') || text(project, 'title');
+    const copy = study?.captions?.[photo.id];
+    const caption = (copy?.en === photo.description && copy?.[locale]) || text(photo, 'description') || text(project, 'title');
     const stage = study?.stages?.find(item => item.photos.includes(photo.id));
     return stage ? `${projectLabels[stage.key]} / ${caption}` : caption;
   };
@@ -148,6 +150,24 @@
     if (value !== undefined) item.textContent = value;
     return item;
   };
+  function externalLink(label, url, className = '') {
+    const link = element('a', className, label);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
+  function photoCredit(project, photo) {
+    const credit = caseStudies[project.id]?.photoCredits?.[photo?.id];
+    if (!credit) return null;
+    const preview = {en: 'cropped cover preview', nl: 'bijgesneden omslagfoto', de: 'beschnittene Titelvorschau', pl: 'kadrowana okładka'}[locale];
+    const attribution = element('span', 'project-photo-credit');
+    attribution.append(
+      externalLink(credit.author, credit.source), `, ${credit.year} · `,
+      externalLink(credit.license.label, credit.license.url), ` · WebP · ${preview}`,
+    );
+    return attribution;
+  }
   if (isDocument) {
     list.classList.add('document-grid');
     const intro = element('div', 'documents-intro');
@@ -163,38 +183,55 @@
   let sector = root.dataset.contentSector || new URLSearchParams(location.search).get('sector') || '';
   if (!['finishing', 'facades', 'electrical', ...(isDocument ? ['subcontractors'] : [])].includes(sector)) sector = '';
 
+  function partnerCredit(partner) {
+    const label = {en: 'Work with', nl: 'Samenwerking met', de: 'Zusammenarbeit mit', pl: 'Współpraca z'}[locale];
+    const credit = element('p', 'project-partner');
+    const logo = element('img');
+    logo.src = `/assets/img/partners/${partner.logo}`;
+    logo.alt = '';
+    logo.width = partner.width;
+    logo.height = partner.height;
+    credit.append(logo, element('span', '', `${label} ${partner.name}`));
+    return credit;
+  }
+
   function projectCard(project) {
     const card = element('article', 'work-card');
     const drawingURL = drawingSets[project.id];
     const study = caseStudies[project.id];
     if (drawingURL) card.classList.add('work-card--drawing');
     const photographs = (project.photos || []).filter((file) => file && fileId(file.id));
-    if (photographs.length) {
+    const cover = study?.coverPhotos?.map(id => photographs.find(photo => photo.id === id)).find(Boolean) || photographs[0];
+    if (cover) {
       const open = element('button', 'work-photo');
       open.type = 'button';
       open.setAttribute('aria-label', `${study ? projectLabels.open : drawingURL ? portfolioLabels.design : t.photos}: ${text(project, 'title')}`);
       open.setAttribute('aria-haspopup', 'dialog');
-      const photo = study?.coverPhotos?.map(id => photographs.find(item => item.id === id)).find(Boolean) || photographs[0];
       const image = element('img');
-      image.src = asset(photo.id, 'card');
-      image.srcset = `${asset(photo.id, 'small')} 480w, ${asset(photo.id, 'card')} 960w`;
-      image.sizes = '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw';
-      image.alt = photoCaption(project, photo);
-      image.width = 960; image.height = 720;
-      image.loading = 'lazy'; image.decoding = 'async';
+      image.src = asset(cover.id, 'card');
+      image.srcset = `${asset(cover.id, 'small')} 480w, ${asset(cover.id, 'card')} 960w`;
+      image.sizes = featured ? '(max-width: 620px) 100vw, (max-width: 1149px) 50vw, 25vw' : '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw';
+      image.alt = photoCaption(project, cover);
+      image.width = 960;
+      image.height = 720;
+      image.loading = 'lazy';
+      image.decoding = 'async';
       open.append(image);
       open.append(element('span', 'work-count', count(photographs.length, drawingURL ? drawingWords : photoWords)));
       open.addEventListener('click', event => openProject(project, photographs, event.currentTarget));
       card.append(open);
     }
     const body = element('div', 'work-body');
-    const heading = element('h2');
+    const heading = element(featured ? 'h3' : 'h2');
     const title = element('button', 'work-title', text(project, 'title'));
     title.type = 'button';
     title.setAttribute('aria-haspopup', 'dialog');
     title.addEventListener('click', event => openProject(project, photographs, event.currentTarget));
     heading.append(title);
     body.append(heading);
+    if (study?.partner) body.append(partnerCredit(study.partner));
+    const attribution = photoCredit(project, cover);
+    if (attribution) body.append(attribution);
     card.append(body);
     return card;
   }
@@ -212,7 +249,21 @@
     title.id = 'project-detail-title';
     const meta = [study.reference, project.location].filter(Boolean).join(' · ');
     heading.append(title);
-    if (meta) heading.append(element('p', 'work-meta', meta));
+    if (meta) {
+      const location = element('p', 'work-meta');
+      if (study.map) {
+        location.append(externalLink(`${meta} ↗`, study.map, 'project-map'));
+      } else {
+        location.textContent = meta;
+      }
+      heading.append(location);
+    }
+    if (study.facadePhoto) {
+      const label = {en: 'Current facade on Google Maps', nl: 'Huidige gevel op Google Maps', de: 'Aktuelle Fassade auf Google Maps', pl: 'Aktualna elewacja w Mapach Google'}[locale];
+      const facade = element('p', 'work-meta');
+      facade.append(externalLink(`${label} ↗`, study.facadePhoto, 'project-map'));
+      heading.append(facade);
+    }
     const close = element('button', 'project-close', `${t.close} ×`);
     close.type = 'button';
     close.autofocus = true;
@@ -239,6 +290,8 @@
       const caption = element('figcaption', '', `${String(index + 1).padStart(2, '0')} / ${photoCaption(project, photo)}`);
       caption.title = photoCaption(project, photo);
       figure.append(open, caption);
+      const attribution = photoCredit(project, photo);
+      if (attribution) figure.append(attribution);
       photosPanel.append(figure);
     });
     for (const document of documents) {
@@ -272,7 +325,13 @@
       });
       if (document.previews.length) docsPanel.append(previews);
     }
-    dialog.append(header, photoCount, photosPanel);
+    dialog.append(header);
+    if (study.partner) {
+      const intro = text(project, 'description');
+      if (intro) dialog.append(element('p', 'project-intro', intro));
+      dialog.append(partnerCredit(study.partner));
+    }
+    dialog.append(photoCount, photosPanel);
     if (documents.length) dialog.append(docsPanel);
     document.body.append(dialog);
     const overflow = {html: document.documentElement.style.overflow, body: document.body.style.overflow};
@@ -299,6 +358,8 @@
       image.src = asset(photographs[selected].id, 'large');
       image.alt = photoCaption(project, photographs[selected]);
       caption.textContent = photoCaption(project, photographs[selected]);
+      const attribution = photoCredit(project, photographs[selected]);
+      if (attribution) caption.append(attribution);
       position.textContent = `${selected + 1} ${t.of} ${photographs.length}`;
       previous.disabled = selected === 0;
       next.disabled = selected === photographs.length - 1;
@@ -426,8 +487,8 @@
     controller = new AbortController();
     const active = controller;
     if (reset) {page = 1; list.replaceChildren();}
-    more.hidden = true;
-    message(t.loading);
+    if (more) more.hidden = true;
+    message(featured ? '' : t.loading);
     const route = isDocument ? 'documents' : type === 'rates' ? 'rates' : 'projects';
     const endpoint = new URL(`api/${route}/`, cms.href.replace(/\/?$/, '/'));
     endpoint.searchParams.set('page', page);
@@ -438,12 +499,22 @@
       const result = await response.json();
       if (!Array.isArray(result.data)) throw new Error('Invalid content response.');
       // B2B scope and prices are agreed individually; public PDFs are for workers.
-      const rows = isDocument ? result.data.filter(row => row.category !== 'subcontractors') : result.data;
+      let rows = result.data;
+      if (isDocument) rows = rows.filter(row => row.category !== 'subcontractors');
+      if (featuredIds) rows = rows.filter(row => featuredIds.has(row.id) && row.photos?.some(photo => fileId(photo?.id)));
       for (const row of rows) list.append(isDocument ? documentCard(row) : type === 'rates' ? rateCard(row) : projectCard(row));
+      if (featuredIds) {
+        root.hidden = !list.childElementCount;
+        if (result.has_more === true && list.childElementCount < featuredIds.size) {
+          page++;
+          await load(false);
+        }
+        return;
+      }
       message(list.childElementCount ? '' : isRate ? t.emptyRates : t.empty);
       more.hidden = result.has_more !== true;
     } catch (error) {
-      if (error.name !== 'AbortError') {
+      if (error.name !== 'AbortError' && !featured) {
         message(isRate ? t.documentsUnavailable : t.unavailable);
         more.hidden = true;
       }
@@ -460,6 +531,6 @@
       load(true);
     });
   }
-  more.addEventListener('click', () => {page++; load(false);});
+  more?.addEventListener('click', () => {page++; load(false);});
   load(true);
 })();

@@ -14,7 +14,8 @@ KEEP = {'ARCADIAN', 'Werfvolt', 'Benelux', 'AutoCAD Electrical', 'KNX / DALI', '
         'ARCADIAN SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ', 'ARCADIAN Sp. z o.o.',
         'AVENTRO_LANG', 'arcadianTimeZone', 'arcadianCookieConsent.v1',
         'info@arcadian-eu.com', 'WhatsApp · +32 466 495 409', 'WhatsApp · +48 734 472 003',
-        'English', 'Nederlands', 'Polski', 'Deutsch'}
+        'English', 'Nederlands', 'Polski', 'Deutsch', 'SPIE Belgium', 'EEG Group',
+        'ELEM', 'QUMAN', 'Radiance Energy'}
 ATTRS = {'alt', 'title', 'aria-label', 'placeholder', 'data-file-too-large',
          'data-turnstile-required', 'data-turnstile-error', 'data-turnstile-pending',
          'data-turnstile-unavailable', 'data-turnstile-expired', 'data-turnstile-config'}
@@ -41,6 +42,8 @@ class GermanPage(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == 'meta' and values.get('name') == 'google-site-verification':
+            return
         protected = bool(self.stack and self.stack[-1][1]) or tag in {'script', 'style'} or 'app-win' in values.get('class', '').split()
         raw = self.get_starttag_text()
         def attribute(match):
@@ -88,7 +91,14 @@ class GermanPage(HTMLParser):
 
 for route in ['index.html', 'terms/index.html', 'privacy/index.html']:
     parser = GermanPage()
-    parser.feed((ROOT / route).read_text())
+    source = (ROOT / route).read_text()
+    # The portfolio generator inserts these sections using its own localized copy.
+    source = re.sub(
+        r'^  <!-- (featured-projects|featured-project-scripts):start -->\n'
+        r'.*?^  <!-- \1:end -->\n(?:\n)?',
+        '', source, flags=re.MULTILINE | re.DOTALL,
+    )
+    parser.feed(source)
     if parser.untranslated:
         raise SystemExit('Missing German copy in ' + route + ':\n' + '\n'.join(sorted(parser.untranslated)))
     target = ROOT / 'de' / route
