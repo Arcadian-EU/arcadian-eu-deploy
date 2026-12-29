@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Werfvolt One for Chrome | Privacy policy | ARCADIAN</title>
+  <meta name="description" content="How Werfvolt One for Chrome checks sign-in forms, fills and saves passwords on your Mac, and connects to OneSafe. Manage access and contact ARCADIAN.">
+  <link rel="canonical" href="https://arcadian-eu.com/privacy/werfvolt-one-chrome/">
+  <link rel="icon" href="/assets/img/werfvolt-icon.svg" type="image/svg+xml">
+  <style>
+    @font-face{font-family:Inter;src:url('/assets/fonts/inter-400-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+    @font-face{font-family:Inter;src:url('/assets/fonts/inter-600-latin.woff2') format('woff2');font-weight:600 800;font-display:swap}
+    @font-face{font-family:Sora;src:url('/assets/fonts/sora-600-latin.woff2') format('woff2');font-weight:600 800;font-display:swap}
+    :root{--ink:#10182e;--text:#2c3951;--muted:#526079;--blue:#203dc1;--line:#dce1ec;--display:Sora,Inter,system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:#fff;font:1rem/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere}
+    a:hover{text-decoration-thickness:2px}
+    a:focus-visible{outline:3px solid #d56f21;outline-offset:4px}
+    strong,h1,h2{color:var(--ink);font-weight:600}
+    p,ul{margin:0 0 1em}ul{padding-left:1.28em}li{margin-bottom:.55em}li::marker{color:var(--blue)}
+    code{font-size:.92em;overflow-wrap:anywhere}
+    .wrap{width:min(1100px,89%);margin:auto}
+    .skip{position:absolute;top:-120px;left:1em;background:#fff;padding:.6em 1em;z-index:2}
+    .skip:focus{top:12px}
+    header{background:#0b1020;color:#fff}
+    .bar,.brand,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1em}
+    .bar{min-height:74px}
+    .brand{gap:.7em;font:600 1rem var(--display);letter-spacing:-.02em}
+    .bar a{color:#fff;font:600 .85rem var(--display);letter-spacing:.09em;text-decoration:none}
+    .bar a:hover{text-decoration:underline}
+    .hero{border-bottom:1px solid var(--line);background:linear-gradient(112deg,#f6f7fb,#edf2ff)}
+    .hero .wrap{padding-block:clamp(38px,5vw,64px)}
+    .tag{font-size:.8rem;font-weight:600;color:var(--blue);letter-spacing:.09em;text-transform:uppercase}
+    h1{font:600 clamp(2.35rem,5.5vw,4.2rem)/1.12 var(--display);letter-spacing:-.055em;margin:.22em 0 .36em}
+    .lead{max-width:735px;font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.58;margin-bottom:1.15em}
+    .date{font-size:.88rem;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:244px minmax(0,720px);gap:clamp(42px,8vw,108px);padding:56px 0 72px}
+    nav{align-self:start;position:sticky;top:2em}
+    nav strong{display:block;font:600 .82rem var(--display);margin-bottom:1em}
+    nav a{display:block;padding:.5em 0 .5em 1em;font-size:.925rem;color:var(--muted);border-left:2px solid var(--line);text-decoration:none}
+    nav a:hover,nav a:focus-visible{background:#f4f6ff;color:var(--blue);border-color:var(--blue)}
+    section{scroll-margin-top:2rem}
+    section+section{padding-top:2.1rem;border-top:1px solid var(--line);margin-top:2.15rem}
+    h2{font:600 clamp(1.35rem,2.4vw,1.7rem)/1.3 var(--display);letter-spacing:-.035em;margin:0 0 .7em}
+    .note{padding:1em 1.15em;border-left:3px solid #3454da;background:#f2f5ff}
+    #support{background:#f3f6fb;border:0;border-radius:14px;padding:clamp(20px,4vw,34px)}
+    section>:last-child{margin-bottom:0}
+    footer{border-top:1px solid var(--line);padding:1.7em 0;font-size:.87rem;color:var(--muted)}
+    footer .wrap{flex-wrap:wrap}
+    @media(max-width:850px){
+      .layout{display:block;padding:28px 0 44px}
+      nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:34px}
+      nav strong{grid-column:1/-1;margin-bottom:.6em}
+      nav a{padding:.52em .4em .52em .72em;line-height:1.45;font-size:.875rem}
+      .bar{min-height:64px}.brand{font-size:.91rem;gap:.45em}.bar a{font-size:.74rem;letter-spacing:.04em}
+    }
+    @media(max-width:420px){.brand img{width:28px;height:28px}.bar{gap:.6em}.bar a{font-size:.67rem}.brand{font-size:.82rem}}
+    @media print{
+      header,nav,.skip,footer{display:none}
+      body{color:#000;font-size:11pt;line-height:1.45}
+      .wrap{width:100%}.layout{display:block;padding:16pt 0}.hero .wrap{padding:0 0 12pt}
+      .hero,.note,#support{background:none}h1{font-size:28pt}h2{font-size:16pt;break-after:avoid}
+      section+section{margin-top:16pt;padding-top:12pt}p,li{orphans:3;widows:3}
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#policy">Skip to policy</a>
+  <header>
+    <div class="wrap bar">
+      <span class="brand"><img src="/assets/img/werfvolt-icon.svg" alt="" width="36" height="36">Werfvolt One</span>
+      <a href="/" aria-label="ARCADIAN home">ARCADIAN</a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="tag">Werfvolt One for Chrome</div>
+        <h1>Privacy policy</h1>
+        <p class="lead">The extension uses OneSafe on your Mac to find, fill and save website logins. Your saved passwords stay in your encrypted vault. When One fills a form, the website can read the login. Neither the extension nor OneSafe uploads website credentials to ARCADIAN.</p>
+        <div class="date">Effective <time datetime="2026-12-29">29 December 2026</time> · Chrome extension 0.10.16</div>
+      </div>
+    </div>
+    <div class="wrap layout">
+      <nav aria-label="Policy sections">
+        <strong>On this page</strong>
+        <a href="#policy">Sign-in pages</a>
+        <a href="#saving">Saving and updating</a>
+        <a href="#profile">Chrome and One ID</a>
+        <a href="#controls">Storage and controls</a>
+        <a href="#sharing">Use and sharing</a>
+        <a href="#rights">Your rights</a>
+        <a href="#support">Help and contact</a>
+      </nav>
+      <article>
+        <section id="policy">
+          <h2>What happens on sign-in pages</h2>
+          <p>Werfvolt One checks the current page address, form structure and field attributes to find sign-in fields and match them to the right website. It responds to focus, clicks, key presses, edits and page changes so it can show suggestions and discard outdated requests. These checks run in Chrome. The extension does not keep a browsing history or a record of your keystrokes.</p>
+          <p>It runs on permitted HTTPS pages and on local HTTP services at <code>localhost</code>, <code>127.0.0.1</code> and <code>[::1]</code>. It checks the top-level page only. It does not run in Incognito windows.</p>
+          <p>For a lookup, the extension sends the site’s protocol, host and port and a temporary document identifier to OneSafe on your Mac. OneSafe can return matching usernames and short-lived authorization tokens. When access is authorized, the extension receives the selected login and fills the form. An eligible HTTPS form with one match may fill automatically.</p>
+          <p class="note"><strong>Check the site before filling.</strong> The website and its scripts can read values as soon as they appear in the form, even before you submit it. Werfvolt One never submits the form for you.</p>
+        </section>
+        <section id="saving">
+          <h2>Saving and updating logins</h2>
+          <p>After you edit a supported form, the extension can send the username, which may be an email address, to OneSafe with the site and document identifier. This local check can happen before you click Save. It lets OneSafe distinguish a new login from an update. A save offer expires within 45 seconds.</p>
+          <p>The extension sends a password you type to OneSafe only when you confirm a save or update. OneSafe saves the login in the encrypted vault on your Mac. Updating a password preserves earlier versions. Changing only the username after a fill can create a separate entry if you choose <strong>Save as new login</strong>.</p>
+        </section>
+        <section id="profile">
+          <h2>Chrome profiles and One ID</h2>
+          <p>The extension checks whether it can reach OneSafe. The Mac app can receive a local connection signal without site or login details. It also remembers whether it has shown its Chrome introduction. A connection check does not unlock the vault.</p>
+          <p>Chrome stores a random identifier for this profile and your unlink preference in local extension storage. The Mac app can associate that identifier with your One ID locally. The extension receives a connection status and may receive the first eight characters of the account identifier. It does not store passwords in Chrome extension storage.</p>
+          <p>When One ID is enabled, the Mac app may check an existing session with ARCADIAN’s One ID service over HTTPS. This request uses a session token, device authentication and a request identifier. The service and its hosting provider can see the connection’s IP address. The request excludes the Chrome profile identifier, the sites you visit, website usernames and passwords. The extension does not use GPS or request your precise location.</p>
+        </section>
+        <section id="controls">
+          <h2>What stays on your Mac</h2>
+          <ul>
+            <li><strong>Saved logins.</strong> Review entries and password history in <strong>Vault → Passwords</strong>. They stay in OneSafe until removed from the vault. Unlinking Chrome or uninstalling the extension leaves the vault and any separate backups intact. Copies in backups follow the backup owner’s retention settings.</li>
+            <li><strong>Automatic filling.</strong> Anyone using your unlocked Mac can use eligible logins if silent autofill is enabled. Choose <strong>Turn off</strong> in <strong>Vault → Passwords → Autofill settings</strong> to stop silent autofill. You can also limit site access in Chrome.</li>
+            <li><strong>Profile link.</strong> With One running, choose <strong>Unlink profile</strong> in the extension options and check that it succeeds. This removes the association on the Mac and disables login requests for that profile. Removing the extension clears its local Chrome storage. Unlink first to clear the Mac association too.</li>
+          </ul>
+        </section>
+        <section id="sharing">
+          <h2>How we use and share information</h2>
+          <p>ARCADIAN uses extension data only to provide and protect the sign-in features described here. The parties involved are the website you fill, the local OneSafe component and, when applicable, the One ID service and its hosting providers. If you ask for help, ARCADIAN and its email provider process the information you choose to send.</p>
+          <p>We do not sell extension data, use it for advertising, credit checks or lending, or share it with data brokers. We restrict human access to cases where you authorize specific support, security or legal obligations require access, or staff use anonymized, aggregated data for internal operations. We may disclose data when required by law or to prevent fraud or abuse.</p>
+          <p>Our use of data obtained through Google APIs complies with the Chrome Web Store User Data Policy, including its <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use requirements</a>.</p>
+        </section>
+        <section id="rights">
+          <h2>Your rights and our responsibilities</h2>
+          <p>ARCADIAN Sp. z o.o., ul. Ostrobramska 101/4, 04-041 Warsaw, Poland, is the controller for the personal data it processes in connection with this extension. This notice covers the extension and its connection to OneSafe. Our <a href="/privacy/">website privacy notice</a> covers visits to this site.</p>
+          <p>Under the GDPR, we process data as needed to provide the service you request under Article 6(1)(b), to meet legal obligations under Article 6(1)(c), and for our legitimate interests in securing accounts, preventing abuse and responding to support requests under Article 6(1)(f). Without access to the relevant page and sign-in fields we cannot offer matching logins or save edits. We do not make automated decisions with legal or similarly significant effects using extension data.</p>
+          <p>We retain account status and security records only as needed to maintain sessions, investigate security events and meet legal duties. We retain support correspondence for the time needed to resolve your request and handle related claims. For transfers outside the European Economic Area, we use applicable safeguards such as adequacy decisions or standard contractual clauses. Contact us for details or a copy of the safeguards.</p>
+          <p>Depending on your circumstances, you may request access, correction, erasure, restriction or portability, or object to processing based on legitimate interests. Contact us to exercise these rights. You can also complain to your local data protection authority or the President of the Personal Data Protection Office in Poland.</p>
+        </section>
+        <section id="support">
+          <h2>Help and contact</h2>
+          <p>For connection issues, open Werfvolt One on your Mac and select <strong>Check connection</strong> in the Chrome extension options. In Chrome, check site access and compare the site address with the login saved in OneSafe. Your organization may restrict extensions or native messaging.</p>
+          <p>For technical help, privacy questions or deletion requests, email <a href="mailto:info@arcadian-eu.com">info@arcadian-eu.com</a>. Include the extension version and a short description of the issue. <strong>Never send passwords, verification codes or vault files.</strong></p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 ARCADIAN Sp. z o.o.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
