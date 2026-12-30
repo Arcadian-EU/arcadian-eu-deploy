@@ -1,0 +1,75 @@
+:root{--core-line:#dee2e6;--core-ink:#19222c;--core-radius:10px}
+#featured-projects,.work-card--partner,#roadmap,#products .wv-catalog,#products .wv-title,.one-features{
+  --display:var(--core-font);--body:var(--core-font);font-family:var(--core-font)
+}
+#products .wv-title h2,.featured-projects-head h2,#roadmap .inv-track-heading h2{
+  font:600 clamp(23px,2.2vw,30px)/1.2 var(--core-font);letter-spacing:-.03em
+}
+/* The company and the two product lines share one visual hierarchy. */
+
+
+.site-menu .nav-panel .product-mark{width:30px;height:30px}
+.product-mark{display:block;flex-shrink:0;object-fit:contain}
+.ft-legal .wv-tile,.wv-tile:has(img[src*="business-platinum"]){background:#20222b;box-shadow:none}
+.wv-tile img[src*="business-platinum"]{padding:3px}
+.site-menu .brand-lock .logo-tile,.ft-brand .logo-tile{background:none;box-shadow:none}
+#products.products{background:#101622;padding-block:clamp(42px,4.4vw,70px);scroll-margin-top:82px}
+#products .wv-title a,#products .dl-more{color:#f4b77e}
+#products .wv-name{width:100%;gap:12px}
+#products .wv-name h3{margin:0;font:600 clamp(20px,1.78vw,25px)/1.2 var(--display);letter-spacing:-.035em}
+#products .wv-catalog article{min-width:0;padding:clamp(21px,2.55vw,35px);background:linear-gradient(150deg,#222b39,#181f2b 61%);border:1px solid #ffffff21;border-radius:var(--core-radius);scroll-margin-top:92px}
+#products .wv-catalog article+article{background:linear-gradient(145deg,#202f37,#18212c 61%)}
+#products .wv-catalog h4{margin:23px 0 6px;line-height:1.4}
+#products .wv-catalog p{color:#c4cbd7;margin-bottom:20px;font-size:15px;line-height:1.6}
+#products .dl-action:first-child{background-color:#f1f3f6;color:#111927}
+#products .dl-action:first-child:hover{background:#ffcc98}
+#products .dl-action+.dl-action{border-color:#ffffff44}
+#products .dl-actions{margin-top:20px}
+.mobile-pair,.one-features{display:grid;width:100%;gap:12px;margin-top:auto;padding-top:17px;border-top:1px solid #ffffff21;min-height:75px}
+.mobile-pair{grid-template-columns:1fr 1.18fr}
+.mobile-pair>div{display:flex;align-items:center;gap:10px}
+.mobile-pair img{border-radius:9px;flex:0 0 auto}
+.mobile-pair b,.one-features li{font:600 14px/1.35 var(--body);color:#f5f7fb}
+.mobile-pair :is(b,small){display:block}
+.mobile-pair small{margin-top:3px;font:400 12px/1.4 var(--body);color:#bdc8d8}
+.one-features{list-style:none;padding-inline-start:0;margin-bottom:0;grid-template-columns:minmax(max-content,1.35fr) repeat(3,1fr);align-content:center;gap:6px}
+.one-features li{display:flex;text-align:center;margin:0;padding:3px 6px;align-items:center;justify-content:center;min-height:42px;border-radius:8px;background:#ffffff0b}
+@media(min-width:851px){
+  #products .wv-catalog{row-gap:0}
+  #products .wv-catalog article{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
+  #products .wv-catalog .dl-more{justify-self:start}
+  #products :is(.mobile-pair,.one-features){margin:0;align-self:stretch}
+}
+@media(max-width:1060px){
+  .mobile-pair{grid-template-columns:1fr}
+  .one-features{grid-template-columns:1fr 1fr}
+}
+@media(max-width:850px){
+  #products .wv-catalog{grid-template-columns:1fr}
+  .mobile-pair{grid-template-columns:1fr 1fr}
+  .one-features{grid-template-columns:minmax(max-content,1.35fr) repeat(3,1fr)}
+}
+@media(max-width:700px){
+  #products .wv-name .one-status{margin:0 0 0 5px}
+  #products .wv-catalog article{padding:20px}
+}
+@media(max-width:480px){
+  .mobile-pair{grid-template-columns:1fr}
+  .one-features{grid-template-columns:repeat(2,1fr)}
+
+
+  #products .wv-catalog article{padding:17px}
+  #products .wv-title{gap:5px}
+  #products .wv-name{gap:7px}
+}
+
+@media(max-width:700px){
+  .cookie-banner .cookie-banner-card{padding:14px;gap:12px}
+  .cookie-banner p{font-size:13px;line-height:1.4;color:#bec6d1}
+  .cookie-banner .cookie-banner-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cookie-banner-actions .cookie-button{padding:8px;line-height:1.3;min-height:44px}
+  .cookie-banner-actions [data-cookie-action="open"]{grid-area:2/1/3/3}
+}
+
+
+#featured-projects{scroll-margin-top:96px}

@@ -26,57 +26,62 @@
   <meta name="twitter:title" content="Instalacje budynkowe — ARCADIAN">
   <meta name="twitter:description" content="Projektowanie instalacji elektrycznych i montaż na budowie, od tras kablowych po rozdzielnice.">
   <meta name="twitter:image" content="https://arcadian-eu.com/assets/img/og-cover.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ARCADIAN","legalName":"ARCADIAN Sp.z.o.o.","url":"https://arcadian-eu.com/","logo":"https://arcadian-eu.com/assets/img/about/arcadian-logo.png","email":"info@arcadian-eu.com","vatID":"PL1133202795","address":{"@type":"PostalAddress","streetAddress":"ul. Ostrobramska 101/4","addressLocality":"Warsaw","addressCountry":"PL"},"brand":{"@type":"Brand","name":"Werfvolt"},"telephone":"+32466495409","contactPoint":[{"@type":"ContactPoint","telephone":"+48734472003","contactType":"Corporate office in Poland"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ARCADIAN","legalName":"ARCADIAN Sp.z.o.o.","url":"https://arcadian-eu.com/","logo":"https://arcadian-eu.com/assets/img/arcadian-t12-profile.png","email":"info@arcadian-eu.com","vatID":"PL1133202795","address":{"@type":"PostalAddress","streetAddress":"ul. Ostrobramska 101/4","addressLocality":"Warsaw","addressCountry":"PL"},"brand":{"@type":"Brand","name":"Werfvolt"},"telephone":"+32466495409","contactPoint":[{"@type":"ContactPoint","telephone":"+48734472003","contactType":"Corporate office in Poland"}]}</script>
   <!-- Materialize the CSRF token here in <head>, before the body streams past the servlet
        response buffer. Otherwise th:action on the contact form (far down the page) would try to
        create the session after the response is already committed and abort the render. -->
 
-  <link href="/assets/img/icon.svg?v=stars-v2-20260913" rel="icon" type="image/svg+xml">
-  <link href="/assets/img/favicon.png?v=stars-v2-20260913" rel="alternate icon" type="image/png" sizes="32x32">
-  <link href="/assets/img/apple-touch-icon.png?v=stars-v2-20260913" rel="apple-touch-icon">
+  <link href="/assets/img/arcadian-t12-web.png" rel="icon" type="image/png">
+  <link href="/assets/img/arcadian-t12-profile.png" rel="apple-touch-icon">
 
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css?v=ae92cf41a42ff6243383db607a632ca00095facf" rel="stylesheet">
 
-  <link href="/assets/css/arcadian.css?v=languages-20261015" rel="stylesheet">
+  <link href="/assets/css/arcadian.css?v=arcadian-20261230-t12" rel="stylesheet">
   <link href="/assets/css/legal-footer.css?v=ae92cf41a42ff6243383db607a632ca00095facf" rel="stylesheet">
-  <link href="/assets/css/content.css?v=portfolio-20261108" rel="stylesheet">
+  <link href="/assets/css/content.css?v=portfolio-20261230b" rel="stylesheet">
+  <link href="/assets/css/site-menu.css?v=arcadian-20261230-t12-group" rel="stylesheet">
+  <link href="/assets/css/showcase.css?v=arcadian-20261230-t12-inline" rel="stylesheet">
 </head>
 
 <body class="index-page">
-  <nav class="nav on-dark" id="site-nav" aria-label="ARCADIAN">
+  <nav class="nav on-dark site-menu" id="site-nav" data-site-block aria-label="ARCADIAN">
   <div class="nav-in">
-    <a class="brand-lock" href="/pl/">
-      <span class="logo-tile"><img src="/assets/img/icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
-      <span class="word">ARCADIAN</span>
-    </a>
-
+    <a class="brand-lock" href="/pl/"><span class="logo-tile"><img src="/assets/img/arcadian-t12-web.png" width="40" height="40" alt=""></span>
+      <span class="word">ARCADIAN<small>Engineering Group</small></span></a>
     <div class="nav-links" id="nav-links">
-      <a href="/pl/#products">Produkty</a><a class="nav-calculator" href="/nl/gevelwerken/#calculator" hreflang="nl">Kalkulator elewacji</a><a href="/pl/investors/">Inwestorzy</a><a href="/pl/gallery/">Nasze realizacje</a><a href="/pl/rates/">Współpraca z Arcadian</a>
+      <details class="nav-group nav-services"><summary>Usługi</summary><div class="nav-panel">
+        <a href="/pl/facades/">Elewacje i dachy</a>
+        <a href="/pl/systems/">Elektrotechnika</a>
+        <a class="nav-calculator" href="/nl/gevelwerken/#calculator" hreflang="nl">Kalkulator elewacji · NL</a>
+        </div></details>
+      <a href="/pl/gallery/">Realizacje</a>
+      <details class="nav-group nav-software"><summary>Oprogramowanie</summary><div class="nav-panel">
+        <div class="nav-panel-top"><a href="/pl/#products">Oprogramowanie Arcadian</a><a class="nav-download" href="https://apps.apple.com/app/id6818248486" target="_blank" rel="noopener noreferrer">Werfvolt · App Store ↗</a></div>
+        <div class="nav-product-links"><a class="wv-choice" href="https://werfvolt.be" target="_blank" rel="noopener noreferrer"><img class="product-mark" src="/assets/img/business-platinum-192.png" alt="" width="40" height="40"><span><b>Werfvolt Core</b><small>Budowy, ekipy, godziny i koszty</small></span><span aria-hidden="true" class="wv-arrow">↗</span></a>
+        <a class="wv-choice" href="/pl/#one"><img class="product-mark" src="/assets/img/business-platinum-192.png" alt="" width="40" height="40"><span><b>Werfvolt One</b><small>Tunele VPN, Vault, Wallets i Pulse</small></span><span aria-hidden="true" class="wv-arrow">→</span></a></div></div></details>
+      <details class="nav-group nav-company"><summary>Firma</summary><div class="nav-panel">
+        <a href="/pl/#about">O Arcadian</a><a href="/pl/#team">Nasz zespół</a>
+        <a href="/pl/rates/">Współpraca z Arcadian</a><a href="/pl/investors/">Inwestorzy i plan rozwoju</a></div></details>
+      <span class="nav-mobile-cta"><a class="btn btn-copper btn-sm" href="/pl/#contact">Zgłoś projekt</a></span>
     </div>
-
     <div class="spacer"></div>
-
     <div class="lang"><a href="/systems/" lang="en" aria-label="English">EN</a><a href="/nl/systems/" lang="nl" aria-label="Nederlands">NL</a><a href="/de/systems/" lang="de" aria-label="Deutsch">DE</a><a href="/pl/systems/" lang="pl" aria-label="Polski" class="on" aria-current="page">PL</a></div>
-
-    <a class="btn btn-copper btn-sm" href="/pl/#contact">Rozpocznij projekt</a>
-
-    <button class="nav-burger" type="button" aria-label="Menu" aria-controls="nav-links">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="btn btn-copper btn-sm" href="/pl/#contact">Zgłoś projekt</a>
+    <button class="nav-burger" type="button" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
   <main class="main" data-content-page="gallery" data-content-sector="electrical">
     <header class="content-head portfolio-head"><div class="content-wrap"><span class="eyebrow on-dark">ARCADIAN</span><h1>Instalacje budynkowe</h1><p>Projektowanie instalacji elektrycznych i montaż na budowie, od tras kablowych po rozdzielnice.</p></div></header>
     <section class="content-body" aria-label="Instalacje budynkowe"><div class="content-wrap"><nav class="content-filters" aria-label="Nasze realizacje"><a class="btn btn-ghost btn-sm" href="/pl/gallery/">Nasze realizacje</a><a class="btn btn-ghost btn-sm" href="/pl/facades/">Elewacje i dachy</a></nav><h2 class="project-section-title">Projektowanie i instalacje elektryczne</h2><p class="content-status" data-content-status role="status">Ładowanie…</p><div class="content-grid" data-content-list></div><button type="button" class="btn btn-outline content-more" data-content-more hidden>Pokaż więcej</button><div class="content-cta"><p>Porozmawiaj z naszym zespołem o projekcie lub współpracy.</p><a class="btn btn-copper" href="/pl/#contact">Kontakt z Arcadian</a></div><noscript><p>Porozmawiaj z naszym zespołem o projekcie lub współpracy. <a href="/pl/#contact">Kontakt z Arcadian</a></p></noscript></div></section>
-    <dialog class="photo-dialog" data-photo-dialog aria-label="Nasze realizacje"><div class="photo-bar"><span data-photo-position></span><div class="photo-controls"><button type="button" data-photo-previous aria-label="Poprzednie zdjęcie">←</button><button type="button" data-photo-next aria-label="Następne zdjęcie">→</button><button type="button" data-photo-close>Zamknij</button></div></div><img src="/assets/img/icon.svg" alt=""><p class="photo-caption" data-photo-caption></p></dialog>
+    <dialog class="photo-dialog" data-photo-dialog aria-label="Nasze realizacje"><div class="photo-bar"><span data-photo-position></span><div class="photo-controls"><button type="button" data-photo-previous aria-label="Poprzednie zdjęcie">←</button><button type="button" data-photo-next aria-label="Następne zdjęcie">→</button><button type="button" data-photo-close>Zamknij</button></div></div><img src="/assets/img/arcadian-t12-web.png" alt=""><p class="photo-caption" data-photo-caption></p></dialog>
   </main>
   <footer class="site-footer on-dark">
   <div class="ft">
     <div class="ft-top">
       <div class="ft-brand">
         <span class="brand-lock">
-          <span class="logo-tile"><img src="/assets/img/icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
+          <span class="logo-tile"><img src="/assets/img/arcadian-t12-web.png" width="40" height="40" alt=""></span>
           <span class="word" style="color:#fff">ARCADIAN<small>Engineering Group</small></span>
         </span>
         <p>Instalacje elektryczne, montaż i oprogramowanie dla budowy. Warszawa · Bruksela.</p>
@@ -84,11 +89,11 @@
 
       <div class="ft-col">
         <small>Firma</small>
-        <a href="/pl/#about">O nas</a><a href="/pl/#team">Zespół</a><a href="/pl/#contact">Kontakt</a><a href="/pl/investors/">Inwestorzy</a>
+        <a href="/pl/#about">O nas</a><a href="/pl/#team">Zespół</a><a href="/pl/#contact">Kontakt</a><a href="/pl/investors/" data-site-block>Inwestorzy i plan rozwoju</a>
       </div>
-      <div class="ft-col">
-        <small>Produkty</small>
-        <a href="https://werfvolt.be" target="_blank" rel="noopener">Werfvolt</a>
+      <div class="ft-col" data-site-block>
+        <small>Oprogramowanie</small>
+        <a href="https://werfvolt.be" target="_blank" rel="noopener noreferrer">Werfvolt Core</a><a href="/pl/#one">Werfvolt One</a><a href="https://apps.apple.com/app/id6818248486" target="_blank" rel="noopener noreferrer">Werfvolt · App Store</a>
       </div>
       <div class="ft-col">
         <small>Informacje prawne</small>
@@ -107,26 +112,23 @@
       <span>© 2026 ARCADIAN Sp.z.o.o. — ul. Ostrobramska 101/4, Warszawa</span>
       <span class="sep"></span>
       <span class="wv-note">
-        <span class="wv-tile"><img src="/assets/img/werfvolt-icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
+        <span class="wv-tile"><img src="/assets/img/business-platinum-192.png" width="38" height="38" alt=""></span>
         Werfvolt to produkt Arcadian
       </span>
     </div>
   </div>
 
   <!-- ===================== COOKIE CONSENT ===================== -->
-  <section class="cookie-banner" data-cookie-banner hidden aria-label="Cookie notice">
+  <section class="cookie-banner" data-cookie-banner hidden aria-label="Informacja o plikach cookie">
     <div class="cookie-banner-card">
       <div>
-        <h2>Cookies and privacy</h2>
-        <p>
-          ARCADIAN uses necessary cookies for language, security and site operation. Optional preference, analytics or marketing
-          cookies stay off unless you choose to allow them.
-        </p>
+        <h2>Pliki cookie i prywatność</h2>
+        <p>ARCADIAN używa niezbędnych plików cookie do obsługi języka, ochrony i działania witryny. Pliki dotyczące preferencji, analityki i marketingu włączamy tylko za Twoją zgodą.</p>
       </div>
-      <div class="cookie-banner-actions" role="group" aria-label="Cookie choices">
-        <button type="button" class="cookie-button cookie-button-secondary" data-cookie-action="reject">Reject optional</button>
-        <button type="button" class="cookie-button cookie-button-secondary" data-cookie-action="open">Manage cookies</button>
-        <button type="button" class="cookie-button cookie-button-primary" data-cookie-action="accept">Accept all</button>
+      <div class="cookie-banner-actions" role="group" aria-label="Wybór plików cookie">
+        <button type="button" class="cookie-button cookie-button-secondary" data-cookie-action="reject">Odrzuć opcjonalne</button>
+        <button type="button" class="cookie-button cookie-button-secondary" data-cookie-action="open">Ustawienia plików cookie</button>
+        <button type="button" class="cookie-button cookie-button-primary" data-cookie-action="accept">Zaakceptuj wszystkie</button>
       </div>
     </div>
   </section>
@@ -136,59 +138,56 @@
     <section class="cookie-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="cookie-dialog-title">
       <div class="cookie-dialog-header">
         <div>
-          <p class="cookie-dialog-eyebrow">EU cookie choices</p>
-          <h2 id="cookie-dialog-title">Manage cookies</h2>
+          <p class="cookie-dialog-eyebrow">Ustawienia plików cookie w UE</p>
+          <h2 id="cookie-dialog-title">Ustawienia plików cookie</h2>
         </div>
-        <button type="button" class="cookie-dialog-close" data-cookie-action="close" aria-label="Close cookie settings">
+        <button type="button" class="cookie-dialog-close" data-cookie-action="close" aria-label="Zamknij ustawienia plików cookie">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <p class="cookie-dialog-intro">
-        Necessary cookies are always on because the site needs them for language preference and request
-        protection. Optional categories are only enabled after consent.
-      </p>
+      <p class="cookie-dialog-intro">Niezbędne pliki cookie są zawsze aktywne. Zapamiętują język i zabezpieczają żądania. Pozostałe kategorie włączamy tylko za Twoją zgodą.</p>
       <div class="cookie-choice-list">
         <label class="cookie-choice">
           <span>
-            <strong>Necessary</strong>
-            <small>Required for the website, security and language preference.</small>
+            <strong>Niezbędne</strong>
+            <small>Zapewniają działanie witryny, bezpieczeństwo i zapamiętanie języka.</small>
           </span>
           <input type="checkbox" checked disabled>
         </label>
         <label class="cookie-choice">
           <span>
-            <strong>Preferences</strong>
-            <small>Stores your browser time zone so dates and messages use your local time.</small>
+            <strong>Preferencje</strong>
+            <small>Zapisują strefę czasową przeglądarki, aby wyświetlać daty i wiadomości według lokalnego czasu.</small>
           </span>
           <input id="cookie-preferences" type="checkbox">
         </label>
         <label class="cookie-choice">
           <span>
-            <strong>Analytics</strong>
-            <small>Helps understand aggregate website usage. No analytics tool is enabled by default.</small>
+            <strong>Analityka</strong>
+            <small>Pomagają analizować zbiorcze dane o korzystaniu z witryny. Narzędzia analityczne są domyślnie wyłączone.</small>
           </span>
           <input id="cookie-analytics" type="checkbox">
         </label>
         <label class="cookie-choice">
           <span>
             <strong>Marketing</strong>
-            <small>Reserved for optional campaign or social media integrations. Off by default.</small>
+            <small>Służą opcjonalnej integracji z kampaniami lub mediami społecznościowymi. Domyślnie wyłączone.</small>
           </span>
           <input id="cookie-marketing" type="checkbox">
         </label>
       </div>
       <div class="cookie-dialog-actions">
-        <button type="button" class="cookie-button cookie-button-secondary" data-cookie-action="reject">Reject optional</button>
-        <button type="button" class="cookie-button cookie-button-secondary" data-cookie-action="save">Save preferences</button>
-        <button type="button" class="cookie-button cookie-button-primary" data-cookie-action="accept">Accept all</button>
+        <button type="button" class="cookie-button cookie-button-secondary" data-cookie-action="reject">Odrzuć opcjonalne</button>
+        <button type="button" class="cookie-button cookie-button-secondary" data-cookie-action="save">Zapisz ustawienia</button>
+        <button type="button" class="cookie-button cookie-button-primary" data-cookie-action="accept">Zaakceptuj wszystkie</button>
       </div>
     </section>
   </div>
 </footer>
-  <script src="/assets/js/arcadian.js"></script>
+  <script src="/assets/js/arcadian.js?v=arcadian-20261230-t12"></script>
   <script src="/assets/js/content-config.js"></script>
   <script src="/assets/js/pdf-preview.js?v=projects-rates-20261015b"></script>
-  <script src="/assets/js/content.js?v=portfolio-20261108"></script>
+  <script src="/assets/js/content.js?v=portfolio-20261230b"></script>
   <script src="/assets/js/cookie-preferences.js"></script>
 </body>
 </html>

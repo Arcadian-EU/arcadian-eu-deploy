@@ -44,7 +44,7 @@ class GermanPage(HTMLParser):
         values = dict(attrs)
         if tag == 'meta' and values.get('name') == 'google-site-verification':
             return
-        protected = bool(self.stack and self.stack[-1][1]) or tag in {'script', 'style'} or 'app-win' in values.get('class', '').split()
+        protected = bool(self.stack and self.stack[-1][1]) or tag in {'script', 'style'} or 'data-site-block' in values or 'app-win' in values.get('class', '').split()
         raw = self.get_starttag_text()
         def attribute(match):
             name, quote, encoded = match.group(1, 2, 3)

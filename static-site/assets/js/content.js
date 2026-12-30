@@ -30,8 +30,8 @@
     url.search = new URL(scriptURL).search;
     return url;
   };
-  const caseStudies = type === 'gallery' ? (await import(moduleURL('project-cases.js'))).caseStudies : {};
-  const featuredIds = featured ? new Set(Object.keys(caseStudies).filter(id => caseStudies[id].partner)) : null;
+  const {caseStudies = {}, featuredProjects = []} = type === 'gallery' ? await import(moduleURL('project-cases.js')) : {};
+  const highlights = new Map();
   const workerRateSheet = type === 'documents' ? (await import(moduleURL('worker-rate-sheet.js'))).workerRateSheet : null;
   const isDocument = type === 'documents';
   const isRate = type === 'rates' || isDocument;
@@ -177,10 +177,27 @@
   }
   const fileId = (id) => typeof id === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id);
   const asset = (id, size) => new URL(`api/images/${id}/?size=${size}`, cms.href.replace(/\/?$/, '/')).href;
+  // Local files are declared in the portfolio module. CMS rows still require a valid image ID.
+  const localProjects = Object.entries(caseStudies)
+    .filter(([, study]) => study.localPhotos?.length)
+    .map(([id, study]) => ({
+      id, category: study.category, ...study.copy.en,
+      photos: study.localPhotos.map(photo => ({...photo, description: photo.caption[locale]})),
+    }));
+  const localPhotos = new Set(localProjects.flatMap(project => project.photos));
+  const isPhoto = photo => localPhotos.has(photo) || fileId(photo?.id);
+  function setPhoto(image, photo, size) {
+    if (localPhotos.has(photo)) {
+      image.src = photo.src;
+    } else {
+      image.src = asset(photo.id, size);
+      if (size === 'card') image.srcset = `${asset(photo.id, 'small')} 480w, ${asset(photo.id, 'card')} 960w`;
+    }
+  }
   const message = (value) => {status.textContent = value; status.hidden = !value;};
   let controller;
   let page = 1;
-  let sector = root.dataset.contentSector || new URLSearchParams(location.search).get('sector') || '';
+  let sector = featured ? '' : root.dataset.contentSector || new URLSearchParams(location.search).get('sector') || '';
   if (!['finishing', 'facades', 'electrical', ...(isDocument ? ['subcontractors'] : [])].includes(sector)) sector = '';
 
   function partnerCredit(partner) {
@@ -191,16 +208,33 @@
     logo.alt = '';
     logo.width = partner.width;
     logo.height = partner.height;
-    credit.append(logo, element('span', '', `${label} ${partner.name}`));
+    credit.append(logo, element('span', '', partner.role?.[locale] || `${label} ${partner.name}`));
     return credit;
+  }
+
+  function coverCredit(credit) {
+    const disclosure = element('details', 'work-attribution');
+    const toggle = element('summary', '', 'CC');
+    const label = {en: 'Photo credit and licence', nl: 'Fotograaf en licentie', de: 'Bildnachweis und Lizenz', pl: 'Autor zdjęcia i licencja'}[locale];
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    disclosure.append(toggle, credit);
+    disclosure.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { disclosure.open = false; toggle.focus(); }
+    });
+    disclosure.addEventListener('focusout', event => {
+      if (event.relatedTarget && !disclosure.contains(event.relatedTarget)) disclosure.open = false;
+    });
+    return disclosure;
   }
 
   function projectCard(project) {
     const card = element('article', 'work-card');
     const drawingURL = drawingSets[project.id];
     const study = caseStudies[project.id];
+    if (project.id === 'cleys') card.classList.add('work-card--cleys');
     if (drawingURL) card.classList.add('work-card--drawing');
-    const photographs = (project.photos || []).filter((file) => file && fileId(file.id));
+    const photographs = (project.photos || []).filter(isPhoto);
     const cover = study?.coverPhotos?.map(id => photographs.find(photo => photo.id === id)).find(Boolean) || photographs[0];
     if (cover) {
       const open = element('button', 'work-photo');
@@ -208,8 +242,7 @@
       open.setAttribute('aria-label', `${study ? projectLabels.open : drawingURL ? portfolioLabels.design : t.photos}: ${text(project, 'title')}`);
       open.setAttribute('aria-haspopup', 'dialog');
       const image = element('img');
-      image.src = asset(cover.id, 'card');
-      image.srcset = `${asset(cover.id, 'small')} 480w, ${asset(cover.id, 'card')} 960w`;
+      setPhoto(image, cover, 'card');
       image.sizes = featured ? '(max-width: 620px) 100vw, (max-width: 1149px) 50vw, 25vw' : '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw';
       image.alt = photoCaption(project, cover);
       image.width = 960;
@@ -223,15 +256,29 @@
     }
     const body = element('div', 'work-body');
     const heading = element(featured ? 'h3' : 'h2');
-    const title = element('button', 'work-title', text(project, 'title'));
+    const partner = study?.partner;
+    const title = element('button', 'work-title');
     title.type = 'button';
     title.setAttribute('aria-haspopup', 'dialog');
     title.addEventListener('click', event => openProject(project, photographs, event.currentTarget));
+    if (partner) {
+      card.classList.add('work-card--partner');
+      const logo = element('img');
+      logo.src = `/assets/img/partners/${partner.logo}`;
+      logo.alt = partner.name;
+      logo.width = partner.width;
+      logo.height = partner.height;
+      const fullTitle = text(project, 'title');
+      title.setAttribute('aria-label', `${partner.name} · ${fullTitle}`);
+      title.title = fullTitle;
+      title.append(logo, element('span', '', partner.caption?.[locale] || fullTitle));
+    } else {
+      title.textContent = text(project, 'title');
+    }
     heading.append(title);
     body.append(heading);
-    if (study?.partner) body.append(partnerCredit(study.partner));
     const attribution = photoCredit(project, cover);
-    if (attribution) body.append(attribution);
+    if (attribution) card.append(coverCredit(attribution));
     card.append(body);
     return card;
   }
@@ -241,6 +288,9 @@
     const drawingsOnly = Boolean(drawingSets[project.id]);
     const documents = study.documents || (drawingsOnly ? [{url:drawingSets[project.id],pageCount:photographs.length,previews:[]}] : []);
     const dialog = element('dialog', 'project-dialog');
+    if (photographs.length === 2 && photographs.every(photo => localPhotos.has(photo) && photo.height > photo.width)) {
+      dialog.classList.add('project-dialog--pair');
+    }
     dialog.setAttribute('aria-labelledby', 'project-detail-title');
     const header = element('div', 'project-header');
     const heading = element('div');
@@ -270,6 +320,10 @@
     close.addEventListener('click', () => dialog.close());
     header.append(heading, close);
     const photoCount = element('h3', 'project-section-title', count(photographs.length, drawingsOnly ? drawingWords : photoWords));
+    if (study.photoSource) {
+      const byline = {en: 'Images from', nl: 'Beeldmateriaal van', de: 'Fotos von', pl: 'Zdjęcia od'}[locale];
+      photoCount.append(` · ${byline} ${study.photoSource}`);
+    }
     const photosPanel = element('div', 'project-photos');
     const docsPanel = element('div', 'project-panel project-documents');
     photographs.forEach((photo, index) => {
@@ -279,8 +333,7 @@
       open.setAttribute('aria-label', `${drawingsOnly ? projectLabels.drawing : projectLabels.enlarge}: ${photoCaption(project, photo)}`);
       open.setAttribute('aria-haspopup', 'dialog');
       const image = element('img');
-      image.src = asset(photo.id, 'card');
-      image.srcset = `${asset(photo.id, 'small')} 480w, ${asset(photo.id, 'card')} 960w`;
+      setPhoto(image, photo, 'card');
       image.sizes = '(max-width: 720px) 50vw, 25vw';
       image.alt = photoCaption(project, photo);
       image.width = photo.width; image.height = photo.height;
@@ -355,14 +408,20 @@
     const next = dialog.querySelector('[data-photo-next]');
     let selected = initial;
     function show() {
-      image.src = asset(photographs[selected].id, 'large');
+      setPhoto(image, photographs[selected], 'large');
       image.alt = photoCaption(project, photographs[selected]);
       caption.textContent = photoCaption(project, photographs[selected]);
+      const source = caseStudies[project.id]?.photoSource;
+      if (source) caption.append(` · ${source}`);
       const attribution = photoCredit(project, photographs[selected]);
       if (attribution) caption.append(attribution);
       position.textContent = `${selected + 1} ${t.of} ${photographs.length}`;
+      // Disabling the focused arrow can move keyboard events outside the dialog.
+      const focused = document.activeElement;
       previous.disabled = selected === 0;
       next.disabled = selected === photographs.length - 1;
+      if (focused === previous && previous.disabled && !next.disabled) next.focus({preventScroll: true});
+      if (focused === next && next.disabled && !previous.disabled) previous.focus({preventScroll: true});
     }
     previous.onclick = () => {if (selected > 0) {selected--; show();}};
     next.onclick = () => {if (selected < photographs.length - 1) {selected++; show();}};
@@ -501,16 +560,37 @@
       // B2B scope and prices are agreed individually; public PDFs are for workers.
       let rows = result.data;
       if (isDocument) rows = rows.filter(row => row.category !== 'subcontractors');
-      if (featuredIds) rows = rows.filter(row => featuredIds.has(row.id) && row.photos?.some(photo => fileId(photo?.id)));
-      for (const row of rows) list.append(isDocument ? documentCard(row) : type === 'rates' ? rateCard(row) : projectCard(row));
-      if (featuredIds) {
+      if (active.signal.aborted) return;
+      if (type === 'gallery' && page === 1) {
+        const albums = localProjects.filter(project => !sector || project.category === sector);
+        rows = [...rows];
+        rows.splice(sector ? 0 : 1, 0, ...albums);
+      }
+      if (featured) {
+        if (page === 1) highlights.clear();
+        for (const row of rows) {
+          if (featuredProjects.includes(row.id) && row.photos?.some(isPhoto)) {
+            highlights.set(row.id, projectCard(row));
+          }
+        }
+        list.replaceChildren(...featuredProjects.map(id => highlights.get(id)).filter(Boolean));
+        // The CMS can fill the hidden gallery after the browser has scrolled to
+        // the gallery or to a later section. Preserve an aligned fragment, not a stale pixel offset.
+        const firstReveal = root.hidden && list.childElementCount > 0;
+        const target = firstReveal && location.hash ? document.getElementById(location.hash.slice(1)) : null;
+        const aligned = target && (root.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)
+          && Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop)) < 32;
         root.hidden = !list.childElementCount;
-        if (result.has_more === true && list.childElementCount < featuredIds.size) {
+        if ((target === root && window.scrollY < 2) || aligned) {
+          target.scrollIntoView({block: 'start', behavior: 'instant'});
+        }
+        if (result.has_more === true && highlights.size < featuredProjects.length) {
           page++;
           await load(false);
         }
         return;
       }
+      for (const row of rows) list.append(isDocument ? documentCard(row) : type === 'rates' ? rateCard(row) : projectCard(row));
       message(list.childElementCount ? '' : isRate ? t.emptyRates : t.empty);
       more.hidden = result.has_more !== true;
     } catch (error) {

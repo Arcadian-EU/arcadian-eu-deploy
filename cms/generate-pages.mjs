@@ -1,7 +1,7 @@
-import {readFile, mkdir, writeFile, readdir} from 'node:fs/promises';
+import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import {siteContacts, contactFacts, contactStrip, contactConfirmation} from './site-contacts.mjs';
 import {execFileSync} from 'node:child_process';
-import {languageMenu} from './site-languages.mjs';
+import {homeProducts} from './product-pages.mjs';
 
 const site = new URL('../static-site/', import.meta.url);
 const workerEarnings = JSON.parse(await readFile(new URL('./worker-earnings.json', import.meta.url), 'utf8'));
@@ -35,7 +35,7 @@ const featuredTitles = {
   de: 'Ausgewählte Projekte mit unseren Partnern',
   pl: 'Wybrane realizacje z naszymi partnerami',
 };
-const photoDialog = copy => `<dialog class="photo-dialog" data-photo-dialog aria-label="${copy.work}"><div class="photo-bar"><span data-photo-position></span><div class="photo-controls"><button type="button" data-photo-previous aria-label="${copy.prev}">←</button><button type="button" data-photo-next aria-label="${copy.next}">→</button><button type="button" data-photo-close>${copy.close}</button></div></div><img src="/assets/img/icon.svg" alt=""><p class="photo-caption" data-photo-caption></p></dialog>`;
+const photoDialog = copy => `<dialog class="photo-dialog" data-photo-dialog aria-label="${copy.work}"><div class="photo-bar"><span data-photo-position></span><div class="photo-controls"><button type="button" data-photo-previous aria-label="${copy.prev}">←</button><button type="button" data-photo-next aria-label="${copy.next}">→</button><button type="button" data-photo-close>${copy.close}</button></div></div><img src="/assets/img/arcadian-t12-web.png" alt=""><p class="photo-caption" data-photo-caption></p></dialog>`;
 locales.de = {prefix: 'de/', work: 'Unsere Arbeiten', electrical: 'Elektroplanung und Installation', rates: 'Mit Arcadian arbeiten', intro: 'Elektroplanung, Installation und Fassadensanierung. Ausgewählte Zeichnungen, fertiggestellte Oberflächen und Ausführungsdetails.', electricalIntro: 'Einpolige Schaltpläne, Licht- und Stromversorgungspläne, Verteiler und Kabelinfrastruktur. Ausgewählte Planungs- und Installationsarbeiten.', ratesIntro: 'Bedingungen der Zusammenarbeit für Mitarbeitende, Selbstständige und Teams. Jede veröffentlichte Position nennt die Abrechnungsgrundlage und Anforderungen.', all: 'Alle Arbeiten', finishing: 'Ausbau und Sanierung', facades: 'Fassaden', electricalFilter: 'Elektrotechnik', loading: 'Wird geladen…', more: 'Mehr anzeigen', cta: 'Besprechen Sie Ihr Projekt oder eine Zusammenarbeit mit unserem Team.', contact: 'Arcadian kontaktieren', close: 'Schließen', prev: 'Vorheriges Foto', next: 'Nächstes Foto', homeIntro: 'Baustellenarbeit, dokumentiert.', homeDescription: 'Sehen Sie unsere Arbeiten an oder sprechen Sie mit uns über eine Zusammenarbeit.', renovationDescription: 'Ausbau-, Sanierungs- und Fassadenprojekte mit Fotos und Leistungsumfang.', electricalDescription: 'Ein eigenes Portfolio für Elektroplanung und Installation.', ratesDescription: 'Bedingungen der Zusammenarbeit für Mitarbeitende, Selbstständige und Teams.', open: 'Ansehen →'};
 const documentCopy = {
   en: {ratesIntro: 'Current rate sheets and cooperation terms, organised by trade. View or download the published PDF documents. The payment basis and working arrangements are stated in each document.', electricalTrade: 'Electricians', facadeTrade: 'Facades & roofing', finishingTrade: 'Finishing specialists', crews: 'Subcontractor crews', tradeIntro: 'Published PDF rate sheets and cooperation terms for this trade. View the document or download a copy.', crewsIntro: 'Cooperation with independent contractors and companies. Scope, rates, transport, tools and payment terms are agreed individually for each project before work starts.', viewRates: 'View rate sheets →'},
@@ -75,8 +75,7 @@ for (const [locale, copy] of Object.entries(locales)) {
     return `${start}${JSON.stringify(organization)}${end}`;
   });
   source = source.replace(/\/assets\/css\/content\.css\?v=[A-Za-z0-9_-]+/g, '/assets/css/content.css?v=projects-rates-20261015b');
-  const links = `<a href="/${copy.prefix}gallery/">${copy.work}</a><a href="/${copy.prefix}rates/">${copy.rates}</a>`;
-  source = source.replace(/(<div class="nav-links" id="nav-links">\s*)([\s\S]*?)(\s*<\/div>)/, (_, start, body, end) => `${start}${body.replace(/<a href="[^\"]*\/#team">[\s\S]*?<\/a>/, '').replace(/<a href="[^\"]*\/#about">[\s\S]*?<\/a>/, '')}${body.includes('/gallery/') ? '' : links}${end}`);
+  source = homeProducts(source, locale);
   if (!source.includes('/assets/css/content.css')) source = source.replace('</head>', '  <link href="/assets/css/content.css?v=projects-rates-20261015b" rel="stylesheet">\n</head>');
   if (!source.includes('id="work-and-cooperation"')) {
     const section = `  <section class="lt" id="work-and-cooperation">\n    <div class="content-wrap">\n      <div class="sect-head"><span class="eyebrow">ARCADIAN</span><h2>${copy.homeIntro}</h2><p>${copy.homeDescription}</p></div>\n      <div class="services-entry">\n        <a href="/${copy.prefix}gallery/"><span class="eyebrow">${copy.finishing} · ${copy.facades}</span><h3>${copy.work}</h3><p>${copy.renovationDescription}</p><span class="entry-link">${copy.open}</span></a>\n        <a href="/${copy.prefix}electrical/"><span class="eyebrow">${copy.electricalFilter}</span><h3>${copy.electrical}</h3><p>${copy.electricalDescription}</p><span class="entry-link">${copy.open}</span></a>\n        <a href="/${copy.prefix}rates/"><span class="eyebrow">ARCADIAN</span><h3>${copy.rates}</h3><p>${copy.ratesDescription}</p><span class="entry-link">${copy.open}</span></a>\n      </div>\n    </div>\n  </section>\n\n`;
@@ -97,7 +96,7 @@ for (const [locale, copy] of Object.entries(locales)) {
   <!-- featured-projects:end -->`;
   const featuredScripts = `  <!-- featured-project-scripts:start -->
   <script src="/assets/js/content-config.js"></script>
-  <script src="/assets/js/content.js?v=portfolio-20261108" defer></script>
+  <script src="/assets/js/content.js?v=portfolio-20261230b" defer></script>
   <!-- featured-project-scripts:end -->`;
   source = source.includes('<!-- featured-projects:start -->')
     ? source.replace(/  <!-- featured-projects:start -->[\s\S]*?<!-- featured-projects:end -->/, featuredSection)
@@ -131,7 +130,6 @@ for (const [locale, copy] of Object.entries(locales)) {
     head = head.replace(/(<link rel="canonical" href="https:\/\/arcadian-eu.com\/)[^"]*(">)/, `$1${copy.prefix}${section}/$2`);
     head = head.replace(/(<meta property="og:url" content="https:\/\/arcadian-eu.com\/)[^"]*(">)/, `$1${copy.prefix}${section}/$2`);
     head = head.replace(/(<link rel="alternate" hreflang="(en|nl|de|pl|x-default)" href=")[^"]+(">)/g, (_, before, lang, after) => `${before}https://arcadian-eu.com/${['pl', 'nl', 'de'].includes(lang) ? lang + '/' : ''}${section}/${after}`);
-    head = head.replace(/<div class="lang">[\s\S]*?<\/div>/, languageMenu(`${section}/`, locale));
     const footer = source.slice(source.indexOf('  <footer'), source.indexOf('</footer>') + '</footer>'.length);
     const documentNav = isDocument ? `<nav class="document-sections" id="trade-rates" aria-label="${copy.rates}">${trades.map(([sector, label, path]) => `<a href="/${copy.prefix}${path}/"${trade?.[0] === sector ? ' aria-current="page"' : ''}><span class="eyebrow">${sector === 'subcontractors' ? 'B2B' : 'PDF'}</span><h2>${label}</h2><span class="entry-link">${sector === 'subcontractors' ? copy.crewAction + ' →' : copy.viewRates}</span></a>`).join('')}</nav>` : '';
     const filters = section === 'gallery' ? `<div class="content-filters" role="group" aria-label="${copy.work}">${[['', copy.all], ['finishing', copy.finishing], ['facades', copy.facades], ['electrical', copy.electricalFilter]].map(([value, text]) => `<button type="button" data-sector="${value}" aria-pressed="${value === ''}">${text}</button>`).join('')}</div>` : '';
@@ -166,16 +164,5 @@ for (const [locale, copy] of Object.entries(locales)) {
   }
 
 }
-async function refreshNavigation(directory) {
-  for (const entry of await readdir(directory, {withFileTypes: true})) {
-    const path = new URL(entry.name + (entry.isDirectory() ? '/' : ''), directory);
-    if (entry.isDirectory() && !['assets', 'dist'].includes(entry.name) && !entry.name.startsWith('.')) await refreshNavigation(path);
-    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
-    const original = await readFile(path, 'utf8');
-    const updated = original.replace(/<nav\b[^>]*\bid="site-nav"[^>]*>[\s\S]*?<\/nav>/g, nav => nav.replace('<small>Engineering Group</small>', ''));
-    if (updated !== original) await writeFile(path, updated);
-  }
-}
-await refreshNavigation(site);
 await import('./generate-investor-pages.mjs');
 console.log('Generated galleries, cooperation and investor pages, and refreshed navigation in EN, NL, DE and PL.');

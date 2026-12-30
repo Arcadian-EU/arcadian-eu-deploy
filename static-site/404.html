@@ -7,14 +7,28 @@
   <title>Page not found | ARCADIAN</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b1020">
-  <link href="/assets/img/icon.svg?v=stars-v2-20260913" rel="icon" type="image/svg+xml">
+  <link href="/assets/img/arcadian-t12-web.png" rel="icon" type="image/png">
   <style>
+    @font-face {
+      font-family: 'Roboto';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("/assets/fonts/roboto-normal-latin-ext.woff2") format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Roboto';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("/assets/fonts/roboto-normal-latin.woff2") format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
     body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-      background:#0b1020;color:#eef2fb;font-family:"Inter","Segoe UI",system-ui,sans-serif;text-align:center}
+      background:#0b1020;color:#eef2fb;font-family:Roboto,"Segoe UI",system-ui,sans-serif;text-align:center}
     .box{padding:32px}
-    .mark{width:56px;height:56px;margin:0 auto 18px;border-radius:14px;background:#c96f2e;
-      display:flex;align-items:center;justify-content:center}
-    .mark svg{width:34px;height:34px}
+    .mark{display:block;margin:0 auto 18px}
     h1{font-size:44px;margin:0 0 6px;letter-spacing:.02em}
     p{color:#9aaed8;margin:0 0 22px}
     a.btn{display:inline-block;padding:10px 22px;border-radius:10px;background:#c96f2e;color:#fff;
@@ -25,13 +39,7 @@
 
 <body>
   <div class="box">
-    <div class="mark">
-      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 8 10 40h6.4l7.6-19.6L31.6 40H38L24 8Z" fill="#fff"/>
-        <path d="M19 29h14.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-        <circle cx="38.5" cy="29" r="3.4" fill="#ffd9ae"/>
-      </svg>
-    </div>
+    <img class="mark" src="/assets/img/arcadian-t12-web.png" width="56" height="56" alt="ARCADIAN">
     <h1>404</h1>
     <p>This page does not exist — the address may have changed.</p>
     <a class="btn" href="/">ARCADIAN home</a>

@@ -1,5 +1,6 @@
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 
+export const siteVersion = 'arcadian-20261230-t12';
 export const siteLanguages = [
   {code: 'en', prefix: '', label: 'English'},
   {code: 'nl', prefix: 'nl/', label: 'Nederlands'},
@@ -22,9 +23,11 @@ export async function refreshSiteLanguages(root) {
       const path = prefix + entry.name;
       const file = new URL(entry.name + (entry.isDirectory() ? '/' : ''), directory);
       if (entry.isDirectory()) { await visit(file, path + '/'); continue; }
-      if (entry.name !== 'index.html') continue;
+      // Keep the extension's separately published English privacy notice byte-for-byte intact.
+      if (entry.name !== 'index.html' || path === 'privacy/werfvolt-one-chrome/index.html') continue;
       const language = siteLanguages.find(item => item.prefix && path.startsWith(item.prefix)) || siteLanguages[0];
       const route = path.slice(language.prefix.length).replace(/index\.html$/, '');
+      if (route === 'downloads/' || route === 'one/') continue; // Static bookmark redirect, not a content page.
       if (!routes.has(route)) routes.set(route, []);
       routes.get(route).push(language);
       pages.push({file, language, route});
@@ -38,7 +41,7 @@ export async function refreshSiteLanguages(root) {
       html = html.replace(/<div class="lang">[\s\S]*?<\/div>/g, languageMenu(route, language.code, available));
       html = html.replace(/\/assets\/js\/(content|pdf-preview|contact-form)\.js(?:\?v=[^"'\s>]*)?/g, '/assets/js/$1.js?v=languages-20261015');
       html = html.replace(/\/assets\/css\/(arcadian|content)\.css(?:\?v=[^"'\s>]*)?/g, (asset, name) => {
-        if (route === '' && name === 'arcadian' && asset.includes('?v=')) return asset;
+        if (name === 'arcadian') return `/assets/css/arcadian.css?v=${siteVersion}`;
         return `/assets/css/${name}.css?v=languages-20261015`;
       });
       if (/data-content-page="(?:gallery|documents|cooperation)"/.test(html)) {
@@ -46,7 +49,7 @@ export async function refreshSiteLanguages(root) {
         html = html.replace(/\/assets\/css\/content\.css\?v=[^"'\s>]*/g, '/assets/css/content.css?v=projects-rates-20261015b');
       }
       if (html.includes('data-content-page="gallery"')) {
-        html = html.replace(/\/assets\/(js\/content\.js|css\/content\.css)\?v=[^"'\s>]*/g, '/assets/$1?v=portfolio-20261108');
+        html = html.replace(/\/assets\/(js\/content\.js|css\/content\.css)\?v=[^"'\s>]*/g, '/assets/$1?v=portfolio-20261230b');
       }
       html = html.replace(/\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, '');
       const defaultLanguage = available.find(item => item.code === 'en') || available[0];

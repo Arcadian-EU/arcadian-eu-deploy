@@ -1,7 +1,53 @@
 export const caseStudies = {
+  // Koekelare, supplied from the CLEYS BV carousel of 28 December 2026.
+  cleys: {
+    category: 'facades',
+    partner: {
+      name: 'CLEYS', logo: 'cleys.svg', width: 227, height: 75,
+      caption: {
+        en: 'Facade · Koekelare', nl: 'Gevel · Koekelare',
+        de: 'Fassade · Koekelare', pl: 'Elewacja · Koekelare',
+      },
+      role: {
+        en: 'ARCADIAN worked as a subcontractor for CLEYS BV.',
+        nl: 'ARCADIAN werkte als onderaannemer voor CLEYS BV.',
+        de: 'ARCADIAN war als Nachunternehmer für CLEYS BV tätig.',
+        pl: 'ARCADIAN był podwykonawcą CLEYS BV.',
+      },
+    },
+    copy: {
+      en: {title: 'Facade renovation in Koekelare'},
+      nl: {title: 'Gevelrenovatie in Koekelare'},
+      de: {title: 'Fassadensanierung in Koekelare'},
+      pl: {title: 'Renowacja elewacji w Koekelare'},
+    },
+    photoSource: 'CLEYS BV',
+    localPhotos: [
+      {
+        src: '/assets/img/projects/cleys-koekelare.jpg', width: 1638, height: 2047,
+        caption: {
+          en: 'Front and side facades', nl: 'Voor- en zijgevel',
+          de: 'Vorder- und Seitenfassade', pl: 'Elewacja frontowa i boczna',
+        },
+      },
+      {
+        src: '/assets/img/projects/cleys-koekelare-detail.jpg', width: 1638, height: 2047,
+        caption: {
+          en: 'Gable and upper window', nl: 'Topgevel en raam op de verdieping',
+          de: 'Giebel und Fenster im Obergeschoss', pl: 'Szczyt domu i okno na piętrze',
+        },
+      },
+    ],
+  },
   "15ad7512-a2c2-57dd-9928-ca0d618aee9f": {
     "partner": {
       "name": "EEG Group",
+      "caption": {
+        "en": "Petroleum-Zuid · Antwerp",
+        "nl": "Petroleum-Zuid · Antwerpen",
+        "de": "Petroleum-Zuid · Antwerpen",
+        "pl": "Petroleum-Zuid · Antwerpia"
+      },
       "logo": "eeg-group.png",
       "width": 187,
       "height": 218
@@ -316,6 +362,12 @@ export const caseStudies = {
   "1a079c6b-aa6b-5278-93c2-78b410eaf49a": {
     "partner": {
       "name": "DECAT",
+      "caption": {
+        "en": "SILT · Middelkerke",
+        "nl": "SILT · Middelkerke",
+        "de": "SILT · Middelkerke",
+        "pl": "SILT · Middelkerke"
+      },
       "logo": "decat.svg",
       "width": 123,
       "height": 95
@@ -360,6 +412,12 @@ export const caseStudies = {
   "8564c31a-b7c6-52e1-b4d0-6a93cbc30ff7": {
     "partner": {
       "name": "ELEM",
+      "caption": {
+        "en": "Galeria Brwinów · Poland",
+        "nl": "Galeria Brwinów · Polen",
+        "de": "Galeria Brwinów · Polen",
+        "pl": "Galeria Brwinów · Polska"
+      },
       "logo": "elem.svg",
       "width": 2000,
       "height": 642
@@ -603,6 +661,12 @@ export const caseStudies = {
   "d85c6f5b-3d4a-585b-9b37-3cb7ca6fa105": {
     "partner": {
       "name": "QUMAN",
+      "caption": {
+        "en": "Hospital · Warsaw",
+        "nl": "Ziekenhuis · Warschau",
+        "de": "Klinikum · Warschau",
+        "pl": "Szpital · Warszawa"
+      },
       "logo": "quman.svg",
       "width": 180,
       "height": 42
@@ -610,7 +674,7 @@ export const caseStudies = {
     "map": "https://www.google.com/maps/search/?api=1&query=Centralny+Szpital+Kliniczny%2C+Stefana+Banacha+1A%2C+Warszawa",
     "copy": {
       "en": {
-        "title": "Central Clinical Hospital · Warsaw, Poland",
+        "title": "Central Hospital · Warsaw, Poland",
         "description": "Electrical first-fix work during a hospital refurbishment in Warsaw. The photos show ceiling cable runs and conduits routed through partition framing before the walls were closed."
       },
       "de": {
@@ -1079,3 +1143,11 @@ export const caseStudies = {
     ]
   }
 };
+
+// This order belongs to the homepage only. The gallery still lists every CMS album.
+export const featuredProjects = [
+  '15ad7512-a2c2-57dd-9928-ca0d618aee9f', // EEG
+  'cleys', // Koekelare, on-site album.
+  '1a079c6b-aa6b-5278-93c2-78b410eaf49a', // DECAT
+  '8564c31a-b7c6-52e1-b4d0-6a93cbc30ff7', // ELEM
+];

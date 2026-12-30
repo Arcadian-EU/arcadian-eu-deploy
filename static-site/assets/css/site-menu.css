@@ -1,0 +1,156 @@
+/* Shared company navigation and the two Werfvolt entry points. */
+.site-menu{--nav-rule:rgba(195,212,255,.14);background:#08131f;border-bottom-color:#ffffff12;z-index:90}
+.site-menu .nav-in{max-width:1368px;height:80px;gap:28px}
+.site-menu .nav-links{margin:0 auto 0 30px;align-items:stretch;gap:clamp(14px,2.1vw,30px)}
+.site-menu .spacer{display:none}
+.site-menu .brand-lock{white-space:nowrap;flex-shrink:0;gap:10px}
+.site-menu .brand-lock .logo-tile,.ft-brand .logo-tile{width:var(--brand-size,56px);height:var(--brand-size,56px)}
+.site-menu .brand-lock .word{font:600 23px/1 var(--body);letter-spacing:-.02em;text-align:left}
+.site-menu .nav-in .brand-lock .word small{display:block;font:600 9.5px/1.15 var(--body);letter-spacing:.145em;color:#b9c3d1;margin-top:3px}
+.site-menu .lang,.site-menu .nav-in>.btn{border-radius:999px}
+.site-menu .lang{border-color:#ffffff4d}
+.site-menu .lang a{font:500 13px/1.35 var(--body);padding:10px 12px}
+.site-menu .nav-in>.btn{height:40px;padding:0 18px;font:500 15px var(--body);background:none;border:1px solid #ffffff73;box-shadow:none}
+.site-menu .nav-in>.btn:hover{background:#ffffff12}
+.site-menu button.brand-lock{appearance:none;font:inherit;color:inherit;cursor:zoom-in;background:none;border:0;padding:0}
+.site-menu .brand-lock:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.site-menu .nav-links>a,.site-menu summary{
+  display:flex;align-items:center;gap:8px;list-style:none;padding:0;cursor:pointer;
+  font:500 15px/1.35 var(--body);min-height:44px;color:#fff;white-space:nowrap
+}
+.site-menu summary::-webkit-details-marker{display:none}
+.site-menu summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.site-menu [open] summary::after{transform:translateY(2px) rotate(225deg)}
+.site-menu :is(summary:hover,[open] summary,.nav-links>a:hover,[aria-current="page"]:not([lang])){color:#ffb071}
+.site-menu .nav-group{position:relative}
+.site-menu .nav-panel{
+  position:absolute;top:calc(100% + 6px);left:-20px;min-width:254px;
+  padding:10px;color:#f5f8ff;background:#151e33;border:1px solid #303d57;border-radius:15px;
+  box-shadow:0 18px 54px rgba(2,7,18,.36);z-index:2
+}
+.site-menu .nav-panel a{font:500 14px/1.4 var(--body);color:#e2e8fa;white-space:normal}
+.site-menu .nav-panel>a{display:flex;align-items:center;border-radius:8px;padding:12px 14px;min-height:44px}
+.site-menu .nav-panel>a:hover,.site-menu .nav-panel a.wv-choice:hover{background:#222f4b;color:#fff}
+.site-menu .nav-panel .nav-calculator{color:#ffb376;border-top:1px solid var(--nav-rule)}
+.site-menu .nav-software .nav-panel{width:576px;left:50%;transform:translateX(-50%);padding:4px 16px}
+.site-menu .nav-panel-top{display:flex;align-items:center;gap:18px;padding:6px 10px}
+.site-menu .nav-panel-top{justify-content:space-between;border-bottom:1px solid var(--nav-rule)}
+.site-menu .nav-panel-top .nav-download{margin-left:auto;color:#fff}
+.site-menu .nav-panel-top>a{display:flex;align-items:center;min-height:38px;color:#b5caff;font-size:13px;font-weight:600}
+.site-menu .nav-panel-top a:first-child{color:#c1cce2;font:500 11px/1.35 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.site-menu .nav-panel-top a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.site-menu .nav-product-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-block:10px}
+.site-menu .nav-links .nav-mobile-cta{display:none}
+.site-menu .nav-burger{width:40px;height:44px;flex-shrink:0}
+.site-menu .nav-burger span{transition:transform .16s,opacity .16s}
+.site-menu.nav-open .nav-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.site-menu.nav-open .nav-burger span:nth-child(2){opacity:0}
+.site-menu.nav-open .nav-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.site-menu .lang a:hover{color:#fff}
+.site-menu .lang a:focus-visible{outline-offset:-2px}
+.site-menu .nav-links>a[aria-current="location"]{color:#b4c8ff;box-shadow:0 2px #95b6ff}
+.wv-glyph{color:#a7c0ff;flex:0 0 auto;display:block}
+.wv-arrow{font-weight:500;line-height:1;flex-shrink:0;transition:transform .18s ease}
+a:hover>.wv-arrow{transform:translateX(3px)}
+.wv-choice{display:flex;gap:14px;align-items:center;min-width:0;color:#f7f9ff}
+.wv-choice b{display:block;font:600 16px/1.4 var(--display);letter-spacing:-.02em}
+.wv-choice small{display:block;font:400 13px/1.45 var(--body);color:#b4c1dc;margin-top:3px}
+.wv-choice:hover b{color:#b3caff}
+.wv-choice .wv-arrow{font-size:19px;color:#adc4ff;margin-left:auto}
+.site-menu .wv-choice{padding:14px 10px;gap:10px;border-radius:10px;align-items:flex-start}
+.site-menu .wv-choice b{font-size:15px}
+.site-menu .wv-choice .wv-arrow{font-size:16px;margin-top:2px}
+.site-menu .wv-choice .wv-glyph{width:22px;height:22px}
+.site-menu .wv-choice small{font-size:12px}
+#contact,#team,#about,#partners,#products,#roadmap,#partnership,#construction-history,#afwerkingen,#premie{scroll-margin-top:82px}
+.wv-title,.wv-name{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.wv-title{justify-content:space-between;margin-bottom:26px}
+.wv-title h2,.wv-name h3,.wv-catalog h4{color:#fff}
+.wv-title h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em}
+.wv-title a{font-weight:600;color:#b6caff;display:flex;align-items:center;gap:10px;min-height:44px}
+.wv-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.wv-catalog article{display:flex;flex-direction:column;align-items:flex-start;border-radius:20px;padding:clamp(22px,3vw,38px);background:#151e34;border:1px solid #344260}
+.wv-catalog article+article{background:linear-gradient(140deg,#1d3466,#101b37)}
+.wv-name h3{font-size:22px;letter-spacing:-.03em}
+.wv-name .wv-glyph{width:32px;height:32px}
+.wv-catalog h4{margin:28px 0 10px;font-size:18px}
+.wv-catalog p{font-size:16px;color:#c1cee4;line-height:1.6;margin-bottom:28px}
+.wv-catalog .btn{margin-top:auto;white-space:normal;min-height:46px;height:auto;padding-block:12px}
+.one-status{display:inline-flex;align-items:center;gap:9px;color:#bfd0ff;font:500 12px/1.4 var(--body)}
+.one-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#a1bbff;box-shadow:0 0 0 4px #a1bbff1a}
+.wv-name .one-status{margin-left:auto}
+
+@media(min-width:1061px){
+  .site-menu .nav-links{position:static;display:flex;flex-direction:row;background:none;padding:0;border:0}
+  .site-menu .nav-burger{display:none}
+}
+@media(min-width:1061px) and (max-width:1280px){
+  .site-menu .nav-in{gap:14px;padding-inline:18px}
+  .site-menu .nav-links{gap:15px;margin-left:0}
+  .site-menu .nav-in>.btn{padding-inline:13px;font-size:14px}
+  .site-menu .nav-links>a,.site-menu summary{font-size:13px}
+  .site-menu .lang a{padding-inline:7px}
+}
+@media(max-width:1060px){
+  .site-menu .nav-in{gap:16px;padding-inline:20px}
+  .site-menu .nav-in .lang{margin-left:auto}
+  .site-menu .nav-in>.btn{margin-left:auto}
+  .site-menu .nav-in .lang+.btn{margin-left:0}
+  .site-menu .nav-links{display:none;position:absolute;inset:100% 0 auto;background:#10182b;padding:10px 24px 20px;gap:0;margin:0;max-height:calc(100dvh - 81px);overflow-y:auto;border-bottom:1px solid #3c4760;box-shadow:0 18px 40px #02081940}
+  .site-menu .nav-links>a,.site-menu summary{font-size:16px;justify-content:space-between;min-height:48px}
+  .site-menu .nav-group,.site-menu .nav-links>a{border-bottom:1px solid #ffffff14}
+  .site-menu .nav-panel,.site-menu .nav-software .nav-panel{position:static;transform:none;width:auto;margin-bottom:12px;min-width:0;box-shadow:none;padding:6px 10px}
+  .site-menu .nav-panel-top>a{min-height:44px}
+  .site-menu .nav-panel a.wv-choice{padding:12px 8px}
+  .site-menu .nav-in .nav-burger{display:block}
+}
+@media(min-width:721px) and (max-width:960px){
+  .investor-page .site-menu .nav-in>.btn{display:inline-flex}
+}
+@media(max-width:960px){
+  .site-menu .nav-in{gap:10px;padding:0 20px}
+  .site-menu .nav-in .brand-lock{gap:8px}
+  .site-menu .nav-in .brand-lock .word{font-size:18px;letter-spacing:-.02em}
+  .site-menu .nav-in .brand-lock .word small{font-size:8.5px;letter-spacing:.08em}
+  .site-menu .nav-in .lang a{padding:9px 6px;font-size:12px}
+  .site-menu .nav-burger{width:28px}
+}
+@media(max-width:720px){
+  .site-menu{--brand-size:52px}
+  .site-menu .nav-in>.btn{display:none}
+  .site-menu .nav-links .nav-mobile-cta{display:flex;margin-top:14px;justify-content:center}
+  .site-menu .nav-links .nav-mobile-cta a{display:inline-flex;padding:0 18px;color:white;min-height:44px}
+  .site-menu .nav-links{padding:6px 16px 16px}
+  .site-menu .nav-product-links{grid-template-columns:1fr}
+  .site-menu .nav-panel-top{gap:4px;flex-wrap:wrap;padding:0 6px}
+  .site-menu .nav-panel-top a:first-child{font-size:10px;width:100%}
+  .site-menu .nav-panel-top .nav-download{margin-left:0}
+  .site-menu .nav-panel-top>a{font-size:12px}
+  .facade-page .site-menu .nav-in>.btn{display:flex;font-size:12px;padding:0 12px}
+  .wv-catalog{grid-template-columns:1fr}
+  .wv-title{gap:4px}
+  .wv-name .one-status{margin-left:0}
+}
+@media(max-width:395px){
+  .site-menu .nav-burger{width:28px;padding-inline:6px}
+  .site-menu .nav-panel-top{align-items:flex-start}
+  .site-menu .nav-panel-top>a{min-height:34px}
+}
+@media(max-width:365px){
+  .site-menu{--brand-size:48px}
+  .site-menu .nav-in{padding-inline:12px;gap:6px}
+  .site-menu .nav-in .brand-lock{gap:4px}
+  .site-menu .nav-in .brand-lock .word{font-size:16px}
+  .site-menu .nav-in .brand-lock .word small{font-size:8px;letter-spacing:.045em}
+  .site-menu .nav-in .lang a{font-size:11px;padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){.site-menu .nav-burger span,.wv-arrow{transition:none}}
+
+/* Home emblem viewer. The One navigation keeps its product icon. */
+#symbol{position:fixed;inset:0;margin:auto;padding:0;box-sizing:border-box;border:1px solid #ffffff24;border-radius:20px;overflow:hidden;background:#08131f;color:#fff;width:min(560px,92vw,85dvh);max-height:96dvh}
+#symbol::backdrop{background:#010a15ca;backdrop-filter:blur(8px)}
+#symbol img{display:block;width:72%;height:auto;margin:9% auto 5%;aspect-ratio:1}
+#symbol>span{display:block;text-align:center;margin:0 auto 8%;font:600 clamp(18px,3vw,26px)/1 var(--body);letter-spacing:-.02em}
+#symbol button{position:absolute;top:10px;right:10px;border:0;border-radius:30px;background:#ffffff0f;color:white;font:300 25px/1 var(--body);width:36px;height:36px;cursor:pointer}
+#symbol button:hover{background:#ffffff26}
+html:has(#symbol[open]){overflow:hidden}

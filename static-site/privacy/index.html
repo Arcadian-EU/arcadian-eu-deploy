@@ -30,37 +30,42 @@
        response buffer. Otherwise th:action on the contact form (far down the page) would try to
        create the session after the response is already committed and abort the render. -->
 
-  <link href="/assets/img/icon.svg?v=stars-v2-20260913" rel="icon" type="image/svg+xml">
-  <link href="/assets/img/favicon.png?v=stars-v2-20260913" rel="alternate icon" type="image/png" sizes="32x32">
-  <link href="/assets/img/apple-touch-icon.png?v=stars-v2-20260913" rel="apple-touch-icon">
+  <link href="/assets/img/arcadian-t12-web.png" rel="icon" type="image/png">
+  <link href="/assets/img/arcadian-t12-profile.png" rel="apple-touch-icon">
 
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css?v=ae92cf41a42ff6243383db607a632ca00095facf" rel="stylesheet">
 
-  <link href="/assets/css/arcadian.css?v=languages-20261015" rel="stylesheet">
+  <link href="/assets/css/arcadian.css?v=arcadian-20261230-t12" rel="stylesheet">
   <link href="/assets/css/legal-footer.css?v=ae92cf41a42ff6243383db607a632ca00095facf" rel="stylesheet">
+  <link href="/assets/css/site-menu.css?v=arcadian-20261230-t12-group" rel="stylesheet">
+  <link href="/assets/css/showcase.css?v=arcadian-20261230-t12-inline" rel="stylesheet">
 </head>
 
 <body class="index-page legal-page">
-  <nav class="nav on-dark" id="site-nav">
+  <nav class="nav on-dark site-menu" id="site-nav" data-site-block aria-label="ARCADIAN">
   <div class="nav-in">
-    <a class="brand-lock" href="/">
-      <span class="logo-tile"><img src="/assets/img/icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
-      <span class="word">ARCADIAN</span>
-    </a>
-
+    <a class="brand-lock" href="/"><span class="logo-tile"><img src="/assets/img/arcadian-t12-web.png" width="40" height="40" alt=""></span>
+      <span class="word">ARCADIAN<small>Engineering Group</small></span></a>
     <div class="nav-links" id="nav-links">
-      <a href="/#products">Products</a><a href="/#contact">Start</a><a href="/#about">Company</a><a href="/#team">Team</a><a href="/#contact">Contact</a>
+      <details class="nav-group nav-services"><summary>Services</summary><div class="nav-panel">
+        <a href="/facades/">Facades &amp; roofing</a>
+        <a href="/systems/">Electrical engineering</a>
+        <a class="nav-calculator" href="/nl/gevelwerken/#calculator" hreflang="nl">Facade calculator · NL</a>
+        </div></details>
+      <a href="/gallery/">Our work</a>
+      <details class="nav-group nav-software"><summary>Software</summary><div class="nav-panel">
+        <div class="nav-panel-top"><a href="/#products">Software by Arcadian</a><a class="nav-download" href="https://apps.apple.com/app/id6818248486" target="_blank" rel="noopener noreferrer">Werfvolt · App Store ↗</a></div>
+        <div class="nav-product-links"><a class="wv-choice" href="https://werfvolt.be" target="_blank" rel="noopener noreferrer"><img class="product-mark" src="/assets/img/business-platinum-192.png" alt="" width="40" height="40"><span><b>Werfvolt Core</b><small>Sites, crews, hours and costs</small></span><span aria-hidden="true" class="wv-arrow">↗</span></a>
+        <a class="wv-choice" href="/#one"><img class="product-mark" src="/assets/img/business-platinum-192.png" alt="" width="40" height="40"><span><b>Werfvolt One</b><small>VPN tunnels, Vault, Wallets and Pulse</small></span><span aria-hidden="true" class="wv-arrow">→</span></a></div></div></details>
+      <details class="nav-group nav-company"><summary>Company</summary><div class="nav-panel">
+        <a href="/#about">About Arcadian</a><a href="/#team">Our team</a>
+        <a href="/rates/">Work with Arcadian</a><a href="/investors/">Investors &amp; Roadmap</a></div></details>
+      <span class="nav-mobile-cta"><a class="btn btn-copper btn-sm" href="/#contact">Start a project</a></span>
     </div>
-
     <div class="spacer"></div>
-
     <div class="lang"><a href="/privacy/" lang="en" aria-label="English" class="on" aria-current="page">EN</a><a href="/nl/privacy/" lang="nl" aria-label="Nederlands">NL</a><a href="/de/privacy/" lang="de" aria-label="Deutsch">DE</a><a href="/pl/privacy/" lang="pl" aria-label="Polski">PL</a></div>
-
     <a class="btn btn-copper btn-sm" href="/#contact">Start a project</a>
-
-    <button class="nav-burger" type="button" aria-label="Menu" aria-controls="nav-links">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="nav-burger" type="button" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -202,7 +207,7 @@
     <div class="ft-top">
       <div class="ft-brand">
         <span class="brand-lock">
-          <span class="logo-tile"><img src="/assets/img/icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
+          <span class="logo-tile"><img src="/assets/img/arcadian-t12-web.png" width="40" height="40" alt=""></span>
           <span class="word" style="color:#fff">ARCADIAN<small>Engineering Group</small></span>
         </span>
         <p>Electrical engineering, installation and job-site software. Warsaw · Brussels.</p>
@@ -210,11 +215,11 @@
 
       <div class="ft-col">
         <small>Company</small>
-        <a href="/#about">About</a><a href="/#team">Team</a><a href="/#contact">Contact</a><a href="/investors/">Investors</a>
+        <a href="/#about">About</a><a href="/#team">Team</a><a href="/#contact">Contact</a><a href="/investors/" data-site-block>Investors &amp; Roadmap</a>
       </div>
-      <div class="ft-col">
-        <small>Products</small>
-        <a href="https://werfvolt.be" target="_blank" rel="noopener">Werfvolt</a>
+      <div class="ft-col" data-site-block>
+        <small>Software</small>
+        <a href="https://werfvolt.be" target="_blank" rel="noopener noreferrer">Werfvolt Core</a><a href="/#one">Werfvolt One</a><a href="https://apps.apple.com/app/id6818248486" target="_blank" rel="noopener noreferrer">Werfvolt · App Store</a>
       </div>
       <div class="ft-col">
         <small>Legal</small>
@@ -233,7 +238,7 @@
       <span>© 2026 ARCADIAN Sp.z.o.o. — ul. Ostrobramska 101/4, Warsaw</span>
       <span class="sep"></span>
       <span class="wv-note">
-        <span class="wv-tile"><img src="/assets/img/werfvolt-icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
+        <span class="wv-tile"><img src="/assets/img/business-platinum-192.png" width="38" height="38" alt=""></span>
         Werfvolt is an Arcadian product
       </span>
     </div>
@@ -316,7 +321,7 @@
     <i class="bi bi-arrow-up-short"></i>
   </a>
 
-  <script src="/assets/js/arcadian.js?v=ae92cf41a42ff6243383db607a632ca00095facf"></script>
+  <script src="/assets/js/arcadian.js?v=arcadian-20261230-t12"></script>
   <script src="/assets/js/contact-form.js?v=languages-20261015"></script>
 
 

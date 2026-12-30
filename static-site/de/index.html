@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>ARCADIAN — Baukompetenz. Unsere eigene Software.</title>
-  <meta name="description" content="ARCADIAN realisiert Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien. Wir entwickeln Werfvolt, Software für unsere eigenen Bauprojekte.">
+  <meta name="description" content="ARCADIAN realisiert Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien. Wir entwickeln auch Werfvolt Core und Werfvolt One.">
   <meta name="theme-color" content="#0b1020">
   <link rel="canonical" href="https://arcadian-eu.com/de/">
   <link rel="alternate" hreflang="en" href="https://arcadian-eu.com/">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ARCADIAN">
   <meta property="og:title" content="ARCADIAN — Baukompetenz. Unsere eigene Software.">
-  <meta property="og:description" content="ARCADIAN realisiert Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien. Wir entwickeln Werfvolt, Software für unsere eigenen Bauprojekte.">
+  <meta property="og:description" content="ARCADIAN realisiert Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien. Wir entwickeln auch Werfvolt Core und Werfvolt One.">
   <meta property="og:url" content="https://arcadian-eu.com/de/">
   <meta property="og:image" content="https://arcadian-eu.com/assets/img/og-cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,46 +24,51 @@
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ARCADIAN — Baukompetenz. Unsere eigene Software.">
-  <meta name="twitter:description" content="ARCADIAN realisiert Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien. Wir entwickeln Werfvolt, Software für unsere eigenen Bauprojekte.">
+  <meta name="twitter:description" content="ARCADIAN realisiert Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien. Wir entwickeln auch Werfvolt Core und Werfvolt One.">
   <meta name="twitter:image" content="https://arcadian-eu.com/assets/img/og-cover.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ARCADIAN","legalName":"ARCADIAN Sp.z.o.o.","url":"https://arcadian-eu.com/","logo":"https://arcadian-eu.com/assets/img/about/arcadian-logo.png","email":"info@arcadian-eu.com","vatID":"PL1133202795","address":{"@type":"PostalAddress","streetAddress":"ul. Ostrobramska 101/4","addressLocality":"Warsaw","addressCountry":"PL"},"brand":{"@type":"Brand","name":"Werfvolt"},"telephone":"+32466495409","contactPoint":[{"@type":"ContactPoint","telephone":"+48734472003","contactType":"Corporate office in Poland"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ARCADIAN","legalName":"ARCADIAN Sp.z.o.o.","url":"https://arcadian-eu.com/","logo":"https://arcadian-eu.com/assets/img/arcadian-t12-profile.png","email":"info@arcadian-eu.com","vatID":"PL1133202795","address":{"@type":"PostalAddress","streetAddress":"ul. Ostrobramska 101/4","addressLocality":"Warsaw","addressCountry":"PL"},"brand":{"@type":"Brand","name":"Werfvolt"},"telephone":"+32466495409","contactPoint":[{"@type":"ContactPoint","telephone":"+48734472003","contactType":"Corporate office in Poland"}]}</script>
   <!-- Materialize the CSRF token here in <head>, before the body streams past the servlet
        response buffer. Otherwise th:action on the contact form (far down the page) would try to
        create the session after the response is already committed and abort the render. -->
 
-  <link href="/assets/img/icon.svg?v=stars-v2-20260913" rel="icon" type="image/svg+xml">
-  <link href="/assets/img/favicon.png?v=stars-v2-20260913" rel="alternate icon" type="image/png" sizes="32x32">
-  <link href="/assets/img/apple-touch-icon.png?v=stars-v2-20260913" rel="apple-touch-icon">
+  <link href="/assets/img/arcadian-t12-web.png" rel="icon" type="image/png">
+  <link href="/assets/img/arcadian-t12-profile.png" rel="apple-touch-icon">
 
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css?v=ae92cf41a42ff6243383db607a632ca00095facf" rel="stylesheet">
 
-  <link href="/assets/css/arcadian.css?v=partners-20261107" rel="stylesheet">
+  <link href="/assets/css/arcadian.css?v=arcadian-20261230-t12" rel="stylesheet">
   <link href="/assets/css/legal-footer.css?v=ae92cf41a42ff6243383db607a632ca00095facf" rel="stylesheet">
-  <link href="/assets/css/content.css?v=portfolio-20261108" rel="stylesheet">
-
+  <link href="/assets/css/content.css?v=portfolio-20261230b" rel="stylesheet">
+  <link href="/assets/css/site-menu.css?v=arcadian-20261230-t12-group" rel="stylesheet">
+  <link href="/assets/css/downloads.css?v=arcadian-20261230-t12-inline" rel="stylesheet">
+  <link href="/assets/css/showcase.css?v=arcadian-20261230-t12-inline" rel="stylesheet">
 </head>
 
 <body class="index-page">
-  <nav class="nav on-dark" id="site-nav">
+  <nav class="nav on-dark site-menu" id="site-nav" data-site-block aria-label="ARCADIAN">
   <div class="nav-in">
-    <a class="brand-lock" href="/de/">
-      <span class="logo-tile"><img src="/assets/img/icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
-      <span class="word">ARCADIAN</span>
-    </a>
-
+    <button class="brand-lock" type="button" aria-controls="symbol" aria-haspopup="dialog" aria-label="ARCADIAN Ingenieurgruppe · Emblem vergrößern" title="Emblem vergrößern"><span class="logo-tile"><img src="/assets/img/arcadian-t12-web.png" width="40" height="40" alt=""></span>
+      <span class="word">ARCADIAN<small>Ingenieurgruppe</small></span></button>
     <div class="nav-links" id="nav-links">
-      <a href="/de/#products">Produkte</a><a class="nav-calculator" href="/nl/gevelwerken/#calculator" hreflang="nl">Fassadenrechner</a><a href="/de/investors/">Investoren</a><a href="/de/gallery/">Unsere Arbeiten</a><a href="/de/rates/">Mit Arcadian arbeiten</a>
+      <details class="nav-group nav-services"><summary>Leistungen</summary><div class="nav-panel">
+        <a href="/de/facades/">Fassaden und Dächer</a>
+        <a href="/de/systems/">Elektrotechnik</a>
+        <a class="nav-calculator" href="/nl/gevelwerken/#calculator" hreflang="nl">Fassadenrechner · NL</a>
+        </div></details>
+      <a href="/de/gallery/">Projekte</a>
+      <details class="nav-group nav-software"><summary>Software</summary><div class="nav-panel">
+        <div class="nav-panel-top"><a href="/de/#products">Software von Arcadian</a><a class="nav-download" href="https://apps.apple.com/app/id6818248486" target="_blank" rel="noopener noreferrer">Werfvolt · App Store ↗</a></div>
+        <div class="nav-product-links"><a class="wv-choice" href="https://werfvolt.be" target="_blank" rel="noopener noreferrer"><img class="product-mark" src="/assets/img/business-platinum-192.png" alt="" width="40" height="40"><span><b>Werfvolt Core</b><small>Baustellen, Teams, Stunden und Kosten</small></span><span aria-hidden="true" class="wv-arrow">↗</span></a>
+        <a class="wv-choice" href="/de/#one"><img class="product-mark" src="/assets/img/business-platinum-192.png" alt="" width="40" height="40"><span><b>Werfvolt One</b><small>VPN-Tunnel, Vault, Wallets und Pulse</small></span><span aria-hidden="true" class="wv-arrow">→</span></a></div></div></details>
+      <details class="nav-group nav-company"><summary>Unternehmen</summary><div class="nav-panel">
+        <a href="/de/#about">Über Arcadian</a><a href="/de/#team">Unser Team</a>
+        <a href="/de/rates/">Mit Arcadian arbeiten</a><a href="/de/investors/">Investoren &amp; Roadmap</a></div></details>
+      <span class="nav-mobile-cta"><a class="btn btn-copper btn-sm" href="/de/#contact">Projekt anfragen</a></span>
     </div>
-
     <div class="spacer"></div>
-
     <div class="lang"><a href="/" lang="en" aria-label="English">EN</a><a href="/nl/" lang="nl" aria-label="Nederlands">NL</a><a href="/de/" lang="de" aria-label="Deutsch" class="on" aria-current="page">DE</a><a href="/pl/" lang="pl" aria-label="Polski">PL</a></div>
-
     <a class="btn btn-copper btn-sm" href="/de/#contact">Projekt anfragen</a>
-
-    <button class="nav-burger" type="button" aria-label="Menü" aria-controls="nav-links">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="nav-burger" type="button" aria-label="Menü" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -76,14 +81,16 @@
     <div class="hero" id="top">
       <div class="hero-in">
         <div>
-          <span class="eyebrow on-dark">Bau + eigene Software</span>
+          <span class="eyebrow on-dark">Bau und eigene Software</span>
           <h1>Wir bauen.<br>
             <span class="copper">Auch unsere Software.</span></h1>
           <p class="lead">Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien. Für unsere eigenen Bauprojekte entwickeln wir Werfvolt: Software, die Teams, Arbeitsstunden und Dokumente verbindet.</p>
           <div class="hero-actions">
             <a class="btn btn-copper" href="/nl/gevelwerken/#calculator" hreflang="nl">Fassadenkosten berechnen (NL) →</a>
-            <a class="btn btn-ghost on-dark" href="/de/#contact">Projekt besprechen</a>
-            <a class="btn btn-ghost on-dark" href="/de/#products">Werfvolt ansehen →</a>
+            <div class="hero-links">
+              <a class="btn btn-ghost on-dark" href="/de/#contact">Projekt besprechen</a>
+              <a class="btn btn-ghost on-dark" href="/de/#products">Werfvolt ansehen →</a>
+            </div>
           </div>
           <div class="hero-stats">
             <div class="st">
@@ -102,15 +109,14 @@
         </div>
 
         <!-- layered visual: the shipped product (Werfvolt) behind, the engineering blueprint in front.
-             Both layers are presentational; product-UI strings stay Dutch on every locale — it is a
-             faithful screenshot of the product, not site copy. -->
+             Both layers are presentational. The Core preview stays in Dutch in every locale. -->
         <div class="hero-visual" aria-hidden="true">
           <!-- front layer: the engineering blueprint -->
           <div class="schem">
             <div class="current-line"></div>
             <div class="bar"><i></i><i></i><i></i><span>DALI-CTRL / E-401</span></div>
-            <svg viewBox="0 0 460 240" fill="none">
-              <g stroke="#2a3350" stroke-width="1.4">
+            <svg viewBox="0 13 460 198" fill="none">
+              <g stroke="#657798" stroke-width="1.4">
                 <path d="M30 50h120M150 50v60M150 110h90M240 110v-35M240 75h130"/>
                 <path d="M30 165h90M120 165v-35M120 130h120M240 130v55M240 185h150"/>
                 <circle cx="150" cy="50" r="4"/><circle cx="240" cy="110" r="4"/>
@@ -121,13 +127,13 @@
                 <circle cx="130" cy="85" r="4.5" fill="#c96f2e"/>
                 <circle cx="228" cy="110" r="4.5" fill="#ffd9ae" stroke="#ffd9ae"/>
               </g>
-              <g font-family="JetBrains Mono,monospace" font-size="9.5" fill="#67708a">
+              <g font-family="JetBrains Mono,monospace" font-size="9.5" fill="#a9b9d1">
                 <text x="30" y="38">L1 · 3×2.5mm²</text>
                 <text x="250" y="65">KNX BUS</text>
                 <text x="30" y="155">DALI-2 · DT8</text>
               </g>
-              <rect x="330" y="90" width="100" height="60" rx="8" stroke="#3a4460" stroke-width="1.4"/>
-              <g font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8b93a8">
+              <rect x="330" y="90" width="100" height="60" rx="8" stroke="#657798" stroke-width="1.4"/>
+              <g font-family="JetBrains Mono,monospace" font-size="9.5" fill="#b9c6db">
                 <text x="344" y="115">RELAY 16A</text>
                 <text x="344" y="133">ADDR 0x2F</text>
               </g>
@@ -139,50 +145,72 @@
             </div>
           </div>
 
-          <!-- back layer: Werfvolt, the shipped product. The badge sits outside the window because
-               the window clips to its rounded corners (overflow:hidden); same anchor, same spot. -->
-          <span class="live-badge">Im Einsatz · werfvolt.be</span>
-          <div class="app-win">
-            <div class="current-line volt"></div>
-            <div class="aw-bar">
-              <i style="background:#f0a45f"></i><i></i><i></i>
-              <span class="url">werfvolt.be/portal</span>
-              <span class="wv-mini"><img src="/assets/img/werfvolt-icon.svg?v=stars-v2-20260913" width="20" height="20" alt=""></span>
-            </div>
-            <div class="aw-body">
-              <div class="aw-side">
-                <i class="on"></i><i></i><i></i><i></i>
+          <!-- Keep the status badge on the same plane as the matrix. -->
+          <div class="matrix-preview">
+            <span class="live-badge">Im Einsatz · werfvolt.be</span>
+            <div class="app-win">
+              <div class="current-line volt"></div>
+              <div class="aw-bar">
+                <i style="background:#f0a45f"></i><i></i><i></i>
+                <span class="url">werfvolt.be/hours</span>
+                <span class="wv-mini"><img src="/assets/img/business-platinum-192.png" width="20" height="20" alt=""></span>
               </div>
-              <div class="aw-main">
-                <div class="aw-head">
-                  <h4>Urenmatrix — juni 2026</h4>
-                  <span class="pill ok">Goedgekeurd</span>
+              <!-- Read-only Core hours matrix with fictional staff, projects and hours. -->
+              <div class="matrix-page-content" lang="nl">
+                <div class="matrix-top-controls">
+                  <h4>Urenmatrix</h4>
+                  <span class="tabs"><span class="on">1–15 juni 2026</span></span>
+                  <span class="matrix-site-switch">Alle werven</span>
                 </div>
-                <table class="aw-tbl">
-                  <tr><th>Elektricien</th><th>Ma</th><th>Di</th><th>Wo</th><th>Do</th><th>Vr</th><th style="text-align:right">Totaal</th></tr>
-                  <tr>
-                    <td><span class="aw-who"><i style="background:linear-gradient(150deg,#3b6fe0,#22409c)">SA</i><b>S. Adler</b></span></td>
-                    <td><span class="cell">8</span></td><td><span class="cell">8</span></td>
-                    <td><span class="cell volt">10</span></td><td><span class="cell">8</span></td>
-                    <td><span class="cell">6</span></td><td class="aw-total">40,0 u</td>
-                  </tr>
-                  <tr>
-                    <td><span class="aw-who"><i style="background:linear-gradient(150deg,#19b58a,#0b7a5c)">VS</i><b>V. Schneider</b></span></td>
-                    <td><span class="cell">8</span></td><td><span class="cell">8</span></td>
-                    <td><span class="cell">8</span></td><td><span class="cell z">—</span></td>
-                    <td><span class="cell">8</span></td><td class="aw-total">32,0 u</td>
-                  </tr>
-                  <tr>
-                    <td><span class="aw-who"><i style="background:linear-gradient(150deg,#9a6fe0,#5f3fa8)">MB</i><b>M. Becker</b></span></td>
-                    <td><span class="cell">8</span></td><td><span class="cell">8</span></td>
-                    <td><span class="cell">8</span></td><td><span class="cell">8</span></td>
-                    <td><span class="cell">4</span></td><td class="aw-total">36,0 u</td>
-                  </tr>
+                <table class="mx">
+                  <colgroup>
+                    <col class="matrix-col-worker">
+                    <col span="5"><col span="2" class="wk"><col span="5"><col span="2" class="wk"><col>
+                    <col class="matrix-col-hours">
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col" class="cn">Medewerker</th>
+                      <th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col" class="wk">6</th><th scope="col" class="wk">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col" class="wk">13</th><th scope="col" class="wk">14</th><th scope="col">15</th>
+                      <th scope="col">Uren</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" class="cn nmcell"><div class="nm">S. Adler</div></th>
+                      <td class="cell b readonly"><span class="cval"><span>8</span></span></td><td class="cell b readonly"><span class="cval"><span>8</span></span></td><td class="cell b readonly"><span class="cval"><span>10</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>6</span></span></td>
+                      <td class="cell empty wknd readonly"></td><td class="cell empty wknd readonly"></td>
+                      <td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>9</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell p readonly"><span class="cval"><span>7</span></span></td><td class="cell p readonly"><span class="cval"><span>8</span></span></td>
+                      <td class="cell empty wknd readonly"></td><td class="cell empty wknd readonly"></td>
+                      <td class="cell b readonly"><span class="cval"><span>8</span></span></td>
+                      <td class="tot num">88</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="cn nmcell"><div class="nm">V. Schneider</div></th>
+                      <td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell p readonly"><span class="cval"><span>8</span></span></td>
+                      <td class="cell empty wknd readonly"></td><td class="cell empty wknd readonly"></td>
+                      <td class="cell b readonly"><span class="cval"><span>8</span></span></td><td class="cell b readonly"><span class="cval"><span>8</span></span></td><td class="cell b readonly"><span class="cval"><span>9</span></span></td><td class="cell b readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td>
+                      <td class="cell empty wknd readonly"></td><td class="cell empty wknd readonly"></td>
+                      <td class="cell g readonly"><span class="cval"><span>7</span></span></td>
+                      <td class="tot num">88</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="cn nmcell"><div class="nm">M. Becker</div></th>
+                      <td class="cell p readonly"><span class="cval"><span>8</span></span></td><td class="cell p readonly"><span class="cval"><span>8</span></span></td><td class="cell p readonly"><span class="cval"><span>8</span></span></td><td class="cell b readonly"><span class="cval"><span>8</span></span></td><td class="cell b readonly"><span class="cval"><span>4</span></span></td>
+                      <td class="cell empty wknd readonly"></td><td class="cell empty wknd readonly"></td>
+                      <td class="cell p readonly"><span class="cval"><span>8</span></span></td><td class="cell p readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td><td class="cell g readonly"><span class="cval"><span>8</span></span></td>
+                      <td class="cell empty wknd readonly"></td><td class="cell empty wknd readonly"></td>
+                      <td class="cell p readonly"><span class="cval"><span>8</span></span></td>
+                      <td class="tot num">84</td>
+                    </tr>
+                  </tbody>
                 </table>
-                <div class="aw-foot">
-                  <span class="aw-chip">Factuur → Peppol ✓</span>
-                  <span class="aw-chip ok">A1 / LIMOSA in orde</span>
-                  <span class="aw-kpi">594 u · 12 orgs</span>
+                <div class="matlegend">
+                  <span class="it"><span class="sw b"></span>Werf A</span>
+                  <span class="it"><span class="sw g"></span>Werf B</span>
+                  <span class="it"><span class="sw p"></span>Werf C</span>
+                  <span class="it legend-note"><span class="sw wk"></span>Weekend</span>
+                  <b>Totaal 260 u</b>
                 </div>
               </div>
             </div>
@@ -247,58 +275,48 @@
       <p class="content-status" data-content-status role="status" hidden></p>
       <div class="content-grid featured-grid" data-content-list></div>
     </div>
-    <dialog class="photo-dialog" data-photo-dialog aria-label="Unsere Arbeiten"><div class="photo-bar"><span data-photo-position></span><div class="photo-controls"><button type="button" data-photo-previous aria-label="Vorheriges Foto">←</button><button type="button" data-photo-next aria-label="Nächstes Foto">→</button><button type="button" data-photo-close>Schließen</button></div></div><img src="/assets/img/icon.svg" alt=""><p class="photo-caption" data-photo-caption></p></dialog>
+    <dialog class="photo-dialog" data-photo-dialog aria-label="Unsere Arbeiten"><div class="photo-bar"><span data-photo-position></span><div class="photo-controls"><button type="button" data-photo-previous aria-label="Vorheriges Foto">←</button><button type="button" data-photo-next aria-label="Nächstes Foto">→</button><button type="button" data-photo-close>Schließen</button></div></div><img src="/assets/img/arcadian-t12-web.png" alt=""><p class="photo-caption" data-photo-caption></p></dialog>
   </section>
   <!-- featured-projects:end -->
 
-  <section class="lt blueprint products" id="products" style="scroll-margin-top:66px">
+  <section class="lt blueprint products" id="products" data-site-block>
     <div class="wrap">
-      <div class="sect-head">
-        <span class="eyebrow on-dark">Werfvolt / von Arcadian</span>
-        <h2 style="color:#fff">Aus unserer eigenen Arbeit entwickelt.</h2>
-        <p style="color:#a9b0c2">Die Anforderungen kommen von unseren eigenen Baustellen. Wir entwickeln Werfvolt, um Teams, Arbeitsstunden und die zugehörigen Dokumente zu verbinden.</p>
+      <div class="wv-title"><h2>Software von Arcadian</h2><a href="/de/investors/#roadmap">Roadmap <span aria-hidden="true" class="wv-arrow">→</span></a></div>
+      <div class="wv-catalog">
+        <article id="core">
+          <div class="wv-name"><img class="product-mark" src="/assets/img/business-platinum-192.png" alt="" width="40" height="40"><h3>Werfvolt Core</h3></div>
+          <h4>Baustellen und Teams im Blick.</h4><p>Teams einteilen, Stunden erfassen und den Akkordlohn aufteilen. Lohnabrechnung und Rechnungen basieren auf denselben Projektdaten.</p>
+          <div class="mobile-pair"><div><img src="/assets/img/werfvolt-worker.png" width="38" height="38" loading="lazy" decoding="async" alt=""><span><b>Werfvolt</b><small>Stunden, Baustellen und Lohn</small></span></div><div><img src="/assets/img/werfvolt-pro.png" width="38" height="38" loading="lazy" decoding="async" alt=""><span><b>Werfvolt Pro</b><small>Teams und Projekte · Interne Testphase</small></span></div></div>
+          <div class="dl-actions"><a class="dl-action" data-download="core-macos" href="https://werfvolt.be/app" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M7 21h10M10 16v5m4-5v5"/></svg>Core im Browser<span aria-hidden="true" class="dl-arrow">↗</span></a><a class="dl-action" data-download="core-ios" href="https://apps.apple.com/app/id6818248486" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>iPhone · App Store<span aria-hidden="true" class="dl-arrow">↗</span></a></div>
+          <a class="dl-more" href="https://werfvolt.be" target="_blank" rel="noopener noreferrer">Zu Werfvolt Core <span aria-hidden="true" class="wv-arrow">↗</span></a>
+        </article>
+        <article id="one">
+          <div class="wv-name"><img class="product-mark" src="/assets/img/business-platinum-192.png" alt="" width="40" height="40"><h3>Werfvolt One</h3><span class="one-status">Interne Testphase</span></div>
+          <h4>Persönliche Werkzeuge für Mac und iPhone</h4><p>Einen verschlüsselten VPN-Tunnel nutzen, Passwörter in Vault verwalten und Wallets einsehen. Auf dem Mac zeigt Pulse Märkte und aktuelle Ereignisse.</p>
+          <ul class="one-features"><li>VPN-Tunnel</li><li>Vault</li><li>Wallets</li><li>Pulse</li></ul>
+          <div class="dl-actions"><button type="button" class="dl-device" data-download="one-macos" data-state="private" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M7 21h10M10 16v5m4-5v5"/></svg>Mac</button><button type="button" class="dl-device" data-download="one-ios" data-state="private" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>iPhone</button></div>
+        </article>
       </div>
-      <div class="prod-grid">
-
-        <!-- Werfvolt flagship: keeps its own blue+volt identity -->
-        <div class="prod-card">
-          <div class="current-line volt"></div>
-          <div class="pc-b">
-            <div class="prod-head">
-              <span class="wv-tile"><img src="/assets/img/werfvolt-icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
-              <span class="word">Werfvolt<small>von Arcadian</small></span>
-              <span class="pill wv" style="margin-left:auto">Im Einsatz</span>
-            </div>
-            <h3>Ein Arbeitsablauf für das Team hinter einem Projekt.</h3>
-            <p>Teams Baustellen zuweisen. Stunden prüfen. Verträge und Dokumente im Zusammenhang halten. Löhne und Abrechnungen anhand derselben Projektdaten vorbereiten.</p>
-            <div class="prod-feats">
-              <span>Teams &amp; Baustellen</span><span>Stunden &amp; Korrekturen</span><span>Verträge &amp; Dokumente</span><span>Lohnvorbereitung</span><span>Abrechnungsvorbereitung</span>
-            </div>
-            <a class="btn btn-wv" href="https://werfvolt.be" target="_blank" rel="noopener">
-              werfvolt.be besuchen →</a>
-          </div>
+      <details class="dl-guide"><summary>Der Link funktioniert nicht?</summary>
+      <details class="dl-help" data-help="core-macos">
+        <summary>Werfvolt Core · Mac</summary>
+        <p>Core im Browser öffnen. Ab macOS Sonoma 14 in Safari Ablage → Zum Dock hinzufügen wählen. werfvolt.be/app im gewohnten Browser öffnen. Bei Anmeldeproblemen das Konto vom Unternehmen prüfen lassen.</p>
+        <div class="dl-feedback" data-feedback hidden>
+          <strong>Was ist passiert?</strong>
+          <button type="button" data-reason="network">Link öffnet sich nicht</button>
+          <span role="status" data-saved="In der lokalen Vorschau erfasst." data-failed="Nicht erfasst. Bitte erneut versuchen."></span>
         </div>
-
-        <div style="display:grid;gap:16px">
-          <div class="prod-card">
-            <div class="current-line"></div>
-            <div class="pc-b">
-              <div class="prod-head">
-                <span class="logo-tile"><img src="/assets/img/icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
-                <span class="word">Von unseren eigenen Teams genutzt</span>
-              </div>
-              <p>Wir entwickeln Werfvolt für unsere eigenen Bauprojekte. Die Arbeit auf der Baustelle bestimmt, was wir als Nächstes entwickeln.</p>
-            </div>
-          </div>
-          <div class="prod-card">
-            <div class="pc-b">
-              <span class="pill info">Für unsere Kunden</span>
-              <p>Klarer Leistungsumfang. Benannte Verantwortlichkeiten. Arbeitsstunden und Dokumente bleiben mit den zugehörigen Arbeiten verbunden.</p>
-            </div>
-          </div>
+      </details><details class="dl-help" data-help="core-ios">
+        <summary>Werfvolt · iPhone</summary>
+        <p>Werfvolt für Beschäftigte. Zeiten erfassen, Lohn und Baustellen einsehen. Konto und iOS 17 oder neuer erforderlich. Im App Store nach Werfvolt von ARCADIAN SP Z O O suchen. iOS-Version und Region des App Store prüfen.</p>
+        <div class="dl-feedback" data-feedback hidden>
+          <strong>Was ist passiert?</strong>
+          <button type="button" data-reason="network">Link öffnet sich nicht</button><button type="button" data-reason="unavailable_region">In meiner Region nicht verfügbar</button><button type="button" data-reason="incompatible_os">Gerät nicht kompatibel</button>
+          <span role="status" data-saved="In der lokalen Vorschau erfasst." data-failed="Nicht erfasst. Bitte erneut versuchen."></span>
         </div>
-
-      </div>
+      </details>
+      <a class="dl-support" href="/de/#contact">Arcadian kontaktieren →</a>
+    </details>
     </div>
   </section>
 
@@ -425,7 +443,7 @@
   </section>
 
   <!-- ============ TEAM ============ -->
-  <section class="lt" id="team" style="padding-top:0">
+  <section class="lt" id="team">
     <div class="wrap">
       <div class="sect-head">
         <span class="eyebrow">Das Team</span>
@@ -508,7 +526,7 @@
         <div class="about-copy">
           <span class="eyebrow">Das Unternehmen</span>
           <h2>Bauerfahrung. Eigene Softwareentwicklung.</h2>
-          <p>ARCADIAN Sp.z.o.o. verbindet Bauteams, technische Planung und Softwareentwicklung. Wir realisieren Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien und haben unseren eingetragenen Sitz in Polen. Werfvolt ist unser eigenes Produkt, entwickelt für die Organisation unserer Bauarbeiten.</p>
+          <p>ARCADIAN Sp.z.o.o. verbindet Bauteams, technische Planung und Softwareentwicklung. Wir realisieren Fassaden, Dächer, Ausbau und Gebäudetechnik in Belgien und haben unseren eingetragenen Sitz in Polen. Wir entwickeln Werfvolt Core für die Verwaltung unserer Baustellen und Werfvolt One für die persönliche Nutzung auf Mac und iPhone.</p>
           <p>Wir sind eine eingetragene polnische Gesellschaft mit beschränkter Haftung. Alle folgenden Nummern sind öffentlich registriert.</p>
           <div class="reg-row">
             <span class="reg-chip">
@@ -536,8 +554,8 @@
           </div>
           <div class="row">
             <span class="dot"><i class="bi bi-lightning-charge"></i></span>
-            <div><b>Software — werfvolt.be</b>
-              <small>Unsere Software für den Baubetrieb</small></div>
+            <div><b>Software — Werfvolt</b>
+              <small>Werfvolt Core · Werfvolt One</small></div>
           </div>
         </div>
       </div>
@@ -547,13 +565,18 @@
 
 
   </main>
+  <dialog id="symbol" data-site-block aria-label="ARCADIAN · 12 Titansterne">
+    <button type="button" aria-label="Schließen" autofocus>×</button>
+    <img alt="" src="/assets/img/arcadian-t12-web.png" draggable="false" width="1024" height="1024">
+    <span>ARCADIAN</span>
+  </dialog>
 
   <footer class="site-footer on-dark">
   <div class="ft">
     <div class="ft-top">
       <div class="ft-brand">
         <span class="brand-lock">
-          <span class="logo-tile"><img src="/assets/img/icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
+          <span class="logo-tile"><img src="/assets/img/arcadian-t12-web.png" width="40" height="40" alt=""></span>
           <span class="word" style="color:#fff">ARCADIAN<small>Ingenieurgruppe</small></span>
         </span>
         <p>Elektroplanung, Installation und Baustellensoftware. Warschau · Brüssel.</p>
@@ -561,11 +584,11 @@
 
       <div class="ft-col">
         <small>Unternehmen</small>
-        <a href="/de/#about">Über uns</a><a href="/de/#team">Team</a><a href="/de/#contact">Kontakt</a><a href="/de/investors/">Investoren</a>
+        <a href="/de/#about">Über uns</a><a href="/de/#team">Team</a><a href="/de/#contact">Kontakt</a><a href="/de/investors/" data-site-block>Investoren &amp; Roadmap</a>
       </div>
-      <div class="ft-col">
-        <small>Produkte</small>
-        <a href="https://werfvolt.be" target="_blank" rel="noopener">Werfvolt</a>
+      <div class="ft-col" data-site-block>
+        <small>Software</small>
+        <a href="https://werfvolt.be" target="_blank" rel="noopener noreferrer">Werfvolt Core</a><a href="/de/#one">Werfvolt One</a><a href="https://apps.apple.com/app/id6818248486" target="_blank" rel="noopener noreferrer">Werfvolt · App Store</a>
       </div>
       <div class="ft-col">
         <small>Rechtliches</small>
@@ -584,7 +607,7 @@
       <span>© 2026 ARCADIAN Sp.z.o.o. — ul. Ostrobramska 101/4, Warschau</span>
       <span class="sep"></span>
       <span class="wv-note">
-        <span class="wv-tile"><img src="/assets/img/werfvolt-icon.svg?v=stars-v2-20260913" width="38" height="38" alt=""></span>
+        <span class="wv-tile"><img src="/assets/img/business-platinum-192.png" width="38" height="38" alt=""></span>
         Werfvolt ist ein Produkt von Arcadian
       </span>
     </div>
@@ -665,7 +688,7 @@
     <i class="bi bi-arrow-up-short"></i>
   </a>
 
-  <script src="/assets/js/arcadian.js?v=partners-20261107"></script>
+  <script src="/assets/js/arcadian.js?v=arcadian-20261230-t12"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
   <script src="/assets/js/contact-form.js?v=languages-20261015"></script>
 
@@ -674,7 +697,7 @@
   <script src="/assets/js/wv-beacon.js" defer></script>
   <!-- featured-project-scripts:start -->
   <script src="/assets/js/content-config.js"></script>
-  <script src="/assets/js/content.js?v=portfolio-20261108" defer></script>
+  <script src="/assets/js/content.js?v=portfolio-20261230b" defer></script>
   <!-- featured-project-scripts:end -->
 </body>
 

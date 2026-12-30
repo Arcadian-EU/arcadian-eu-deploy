@@ -5,17 +5,66 @@
 (function () {
   "use strict";
 
-  var nav = document.getElementById("site-nav");
-  var burger = nav ? nav.querySelector(".nav-burger") : null;
-  if (burger) {
-    burger.addEventListener("click", function () {
-      nav.classList.toggle("nav-open");
+  const nav = document.getElementById("site-nav");
+  if (nav) {
+    const burger = nav.querySelector(".nav-burger");
+    const groups = [...nav.querySelectorAll(".nav-group")];
+    const compact = matchMedia("(max-width:1060px)");
+    const collapse = except => {
+      for (const group of groups) if (group !== except) group.open = false;
+    };
+    const mobile = active => {
+      nav.classList.toggle("nav-open", active);
+      burger.setAttribute("aria-expanded", String(active));
+      if (!active) collapse();
+    };
+    burger.addEventListener("click", () => mobile(!nav.classList.contains("nav-open")));
+    for (const group of groups) {
+      group.querySelector("summary").addEventListener("click", () => collapse(group));
+    }
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a")) mobile(false);
     });
-    nav.querySelectorAll(".nav-links a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("nav-open");
+    document.addEventListener("click", event => {
+      if (!nav.contains(event.target)) mobile(false);
+    });
+    nav.addEventListener("focusout", event => {
+      if (!event.relatedTarget) return;
+      if (!nav.contains(event.relatedTarget)) mobile(false);
+      // On small screens an early collapse would move the next target between press and click.
+      else if (!compact.matches) collapse(event.relatedTarget.closest(".nav-group"));
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      const group = groups.find(item => item.open);
+      if (group) {
+        group.open = false;
+        group.querySelector("summary").focus();
+      } else if (nav.classList.contains("nav-open")) {
+        mobile(false);
+        burger.focus();
+      }
+    });
+    compact.addEventListener("change", () => mobile(false));
+    const trigger = nav.querySelector('.brand-lock[aria-controls="symbol"]');
+    const emblem = document.getElementById("symbol");
+    if (trigger && emblem) {
+      trigger.addEventListener("click", () => {
+        mobile(false);
+        emblem.showModal();
       });
-    });
+      emblem.addEventListener("click", event => {
+        if (event.target === emblem || event.target.closest("button")) emblem.close();
+      });
+    }
+
+    const syncLanguage = () => {
+      for (const link of nav.querySelectorAll(".lang a")) {
+        link.hash = location.hash && document.getElementById(location.hash.slice(1)) ? location.hash : "";
+      }
+    };
+    syncLanguage();
+    window.addEventListener("hashchange", syncLanguage);
   }
 
   var scrollTop = document.getElementById("scroll-top");

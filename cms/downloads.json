@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "product": "core", "platform": "macos", "availability": "available",
+      "channel": "web", "releaseId": "core-web", "target": "https://werfvolt.be/app"
+    },
+    {
+      "product": "core", "platform": "ios", "availability": "available",
+      "channel": "app-store", "releaseId": "worker-ios-1.0.0", "target": "https://apps.apple.com/app/id6818248486"
+    },
+    {
+      "product": "one", "platform": "macos", "availability": "private",
+      "channel": "none", "releaseId": null, "target": null
+    },
+    {
+      "product": "one", "platform": "ios", "availability": "private",
+      "channel": "none", "releaseId": null, "target": null
+    }
+  ]
+}

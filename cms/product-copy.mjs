@@ -1,0 +1,53 @@
+import {landing} from './landing.mjs';
+// Public copy for the shared navigation, the One overview and product cards.
+// Keep preview capabilities separate from distribution and financial services.
+export const copy = {
+  en: {
+    services: 'Services', work: 'Our work', software: 'Software', company: 'Company',
+    facade: 'Facades & roofing', electrical: 'Electrical engineering', calc: 'Facade calculator',
+    about: 'About Arcadian', team: 'Our team', jobs: 'Work with Arcadian', investors: 'Investors & Roadmap',
+    contact: 'Start a project', menu: 'Menu', roadmap: 'Roadmap', by: 'By Arcadian',
+    preview: 'Private preview',
+    coreShort: 'Sites, crews, hours and costs', oneShort: landing('en').one,
+    softwareTitle: 'Software by Arcadian', coreTitle: 'Manage your sites and crews.',
+    core: 'Assign crews, record hours and divide piecework earnings. Prepare payroll and invoices from the same project records.',
+    openCore: 'Visit Werfvolt Core',
+    overview: landing('en').overview,
+  },
+  nl: {
+    services: 'Diensten', work: 'Ons werk', software: 'Software', company: 'Bedrijf',
+    facade: 'Gevels en daken', electrical: 'Elektrotechniek', calc: 'Gevelcalculator',
+    about: 'Over Arcadian', team: 'Ons team', jobs: 'Werken met Arcadian', investors: 'Investeerders & roadmap',
+    contact: 'Start een project', menu: 'Menu', roadmap: 'Roadmap', by: 'Van Arcadian',
+    preview: 'Besloten test',
+    coreShort: 'Werven, ploegen, uren en kosten', oneShort: landing('nl').one,
+    softwareTitle: 'Software van Arcadian', coreTitle: 'Beheer je werven en ploegen.',
+    core: 'Plan ploegen in, registreer uren en verdeel de opbrengst van stukwerk. Bereid de loonadministratie en facturatie voor met dezelfde projectgegevens.',
+    openCore: 'Naar Werfvolt Core',
+    overview: landing('nl').overview,
+  },
+  de: {
+    services: 'Leistungen', work: 'Projekte', software: 'Software', company: 'Unternehmen',
+    facade: 'Fassaden und Dächer', electrical: 'Elektrotechnik', calc: 'Fassadenrechner',
+    about: 'Über Arcadian', team: 'Unser Team', jobs: 'Mit Arcadian arbeiten', investors: 'Investoren & Roadmap',
+    contact: 'Projekt anfragen', menu: 'Menü', roadmap: 'Roadmap', by: 'Von Arcadian',
+    preview: 'Interne Testphase',
+    coreShort: 'Baustellen, Teams, Stunden und Kosten', oneShort: landing('de').one,
+    softwareTitle: 'Software von Arcadian', coreTitle: 'Baustellen und Teams im Blick.',
+    core: 'Teams einteilen, Stunden erfassen und den Akkordlohn aufteilen. Lohnabrechnung und Rechnungen basieren auf denselben Projektdaten.',
+    openCore: 'Zu Werfvolt Core',
+    overview: landing('de').overview,
+  },
+  pl: {
+    services: 'Usługi', work: 'Realizacje', software: 'Oprogramowanie', company: 'Firma',
+    facade: 'Elewacje i dachy', electrical: 'Elektrotechnika', calc: 'Kalkulator elewacji',
+    about: 'O Arcadian', team: 'Nasz zespół', jobs: 'Współpraca z Arcadian', investors: 'Inwestorzy i plan rozwoju',
+    contact: 'Zgłoś projekt', menu: 'Menu', roadmap: 'Plan rozwoju', by: 'Od Arcadian',
+    preview: 'Testy zamknięte',
+    coreShort: 'Budowy, ekipy, godziny i koszty', oneShort: landing('pl').one,
+    softwareTitle: 'Oprogramowanie Arcadian', coreTitle: 'Zarządzaj budowami i ekipami.',
+    core: 'Przydzielaj ekipy, rejestruj godziny i rozdzielaj wynagrodzenie za akord. Przygotuj rozliczenia i faktury na podstawie tych samych danych z projektu.',
+    openCore: 'Przejdź do Werfvolt Core',
+    overview: landing('pl').overview,
+  },
+};
